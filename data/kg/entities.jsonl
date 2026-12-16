@@ -17,7 +17,7 @@
 {"id": "find.hemoptysis", "type": "Finding", "label_zh": "咯血", "label_en": "Hemoptysis", "properties": {"finding_kind": "symptom"}}
 {"id": "find.hypoxemia", "type": "Finding", "label_zh": "氧饱和度下降", "label_en": "Hypoxemia", "properties": {"finding_kind": "sign", "red_flag": true}}
 {"id": "find.syncope", "type": "Finding", "label_zh": "晕厥", "label_en": "Syncope", "properties": {"finding_kind": "symptom", "red_flag": true}}
-{"id": "find.severe_sudden_dyspnea", "type": "Finding", "label_zh": "突发极度呼吸困难", "label_en": "Severe sudden dyspnea", "properties": {"finding_kind": "symptom", "red_flag": true}}
+{"id": "find.severe_sudden_dyspnea", "type": "Finding", "label_zh": "极度呼吸困难", "label_en": "Severe dyspnea", "properties": {"finding_kind": "symptom", "red_flag": true}}
 {"id": "find.cyanosis", "type": "Finding", "label_zh": "发绀", "label_en": "Cyanosis", "properties": {"finding_kind": "sign", "red_flag": true}}
 {"id": "find.severe_pain_with_diaphoresis", "type": "Finding", "label_zh": "不明原因的严重疼痛伴大汗（脐以上）", "label_en": "Severe unexplained pain with diaphoresis above the umbilicus", "properties": {"finding_kind": "symptom", "red_flag": true}}
 {"id": "find.cardiac_like_chest_pain", "type": "Finding", "label_zh": "类似心脏因素的胸痛", "label_en": "Cardiac-like chest pain", "properties": {"finding_kind": "symptom", "red_flag": true}}

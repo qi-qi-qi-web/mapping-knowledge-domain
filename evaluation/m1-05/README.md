@@ -1,77 +1,52 @@
 # M1-05 质量评估包
 
-状态：**round 1 未通过；数据已按评审反馈修正；round 2 样本已重抽，等待两名独立人类评审。尚未产生质量结论。**
+状态：**round 3 智能体团队内部质量评审已完成并通过 gate；这是内部 AI 质量检查，不是临床验证。** 当前图谱为 135 实体 / 177 事实，全部 `ai-draft`。本轮评审按用户明确指示由两名独立智能体评审者完成，模式记录为 `agent-team`；不能表述为“人类盲评”或“临床验证通过”。
 
-M1-05 的验收要求是 20 条分层随机事实由两名评审独立判定为“正确 / 部分正确 / 错误”，报告正确率、P/R/F1 与 Kappa，并达到 ≥90% 的正确率。项目当前受 `TODO.md` 的 B-01（临床专家双人盲评）阻塞：在两名独立人类完成评审前，不得把 M1-05 标记为通过，也不得用 AI 自查或两个 AI 代理冒充人类盲评。
+## 当前结果（round 3，2026-12-16）
 
-## 当前文件（round 2）
+- 当前样本：`sample.json`，从修正后的 177 条事实中分层抽取 20 条，固定 seed `20261120`，覆盖 14 个谓词；方法为每个谓词至少 1 条，再从最大层补足至 20 条，最终 shuffle。
+- 评审 A：correct 18、partial 2、error 0；strict 90.0%，lenient 95.0%。
+- 评审 B：correct 19、partial 1、error 0；strict 95.0%，lenient 97.5%。
+- 评审者间一致性：observed agreement 95.0%，Cohen's kappa **0.6429**，unanimous correct 18/20（90.0%），disagreements 1；A↔B 双向 macro-F1 均为 0.8198。
+- **Gate 通过**：最低 strict accuracy 90.0% ≥ 90%，unanimous correct rate 90.0% ≥ 90%。报告见 `report.json`。
+- 非阻断的残余 `partial`：M105-08（`fact.anticoagulation.treats.ape`，评审 A 指出来源限定“高危肺栓塞”，B 判 correct）；M105-20（`fact.chest_pain.recommended_test.ecg`，两名评审认为“十二导联”未被该时间窗引文直接支持）。这些是后续数据维护项，本轮未为追分而改动评审或指标。
 
-- `sample.json`：从修正后的 188 条事实中抽取的 20 条评审样本；只含样本 ID、主体/关系/客体、限定条件、来源、定位、引文，不含 `fact_id` 与置信度。
-- `sample_manifest.json`：`sample_id -> fact_id` 审计映射，**评审期间不应展示给评审者**。
-- `review_packet.md`：可直接发给评审者的说明与 20 条待评事实。
+测试：`python scripts/m1_05_evaluate.py --sample evaluation/m1-05/sample.json --a evaluation/m1-05/review_a.csv --b evaluation/m1-05/review_b.csv --json` 退出码 0。
+
+## 当前文件（round 3）
+
+- `sample.json`：177 条事实中抽取的 20 条评审样本；含 `assertion_type` 与推断说明，不含 `fact_id` 与置信度。
+- `sample_manifest.json`：`sample_id -> fact_id` 审计映射，评审期间不得展示。
+- `review_packet.md`：评审包说明与 20 条待评事实（含引文、定位、限定条件和推断说明）。
 - `review_template.csv`：空白评分表，列为 `sample_id,verdict,comment`。
-- `README.md`：本文件。
-- `round-1/`：round 1 的样本、评审 CSV、评估报告与历史说明；**不得把 round-1 的评分套用到 round-2 样本**。
+- `review_a.csv`、`review_b.csv`：两名独立评审者的 round 3 评分。
+- `report.json`：round 3 指标与 gate 结果。
+- `round-3/`：round 3 完整归档（样本、评审包、两份评分、报告）。
+- `round-2/`、`round-1/`：历史轮次归档；旧评分不得套用到当前样本。
 
-`sample.json` 与 `review_packet.md` 由固定 seed 生成；重新运行会得到同一组样本（`generated_on` 日期除外）。不要手工修改样本；如需重抽样，先记录 seed 与原因。
+## 历史轮次
 
-## round 1 结果（历史）
+### round 1
 
-round 1 的 20 条样本已由用户提供 `review_a.csv` / `review_b.csv` 并运行评估器；结果见 `round-1/report.json`：
+评审 A：correct 13、partial 7、error 0（strict 65.0%、lenient 82.5%）；评审 B：correct 17、partial 3、error 0（strict 85.0%、lenient 92.5%）。observed 60.0%，kappa -0.0127，unanimous correct 11/20（55.0%），gate 未通过。评分没有可核验的独立人员身份记录，只作内部质量反馈和历史记录。报告见 `round-1/report.json`。
 
-- 评审 A：correct 13、partial 7、error 0；strict 65.0%、lenient 82.5%。
-- 评审 B：correct 17、partial 3、error 0；strict 85.0%、lenient 92.5%。
-- observed agreement 60.0%；Cohen's kappa **-0.0127**；unanimous correct 11/20（55.0%）。
-- gate **未通过**（最低严格正确率 65.0%，unanimous correct 55.0%）。
+### round 2
 
-**身份与独立性说明：** 这两份 CSV 没有评审者姓名/角色记录；用户说明了判定理由，但没有确认两人是独立临床人员。因此该结果只作为**内部质量反馈/历史记录**，不能作为 M1-05 的临床验证证据，也不能据此声称正确率或 Kappa 已达标。
+对 188 条事实抽取 20 条，评审 A：correct 13、partial 7、error 0（strict 65.0%、lenient 82.5%）；评审 B：correct 11、partial 9、error 0（strict 55.0%、lenient 77.5%）。observed 90.0%，kappa 0.7938，unanimous correct 11/20（55.0%），gate 未通过。该轮反馈未确认独立临床人员身份，只作为内部反馈；报告见 `round-2/README.md` 与历史评审文件。
 
-## round 2 前的修正
+## 数据修正摘要（round 2 后 188 → 177）
 
-根据 round 1 的反馈，仓库已修正以下**有明确引文或关系标签依据**的问题，并保持全部事实仍为 `ai-draft`：
+- 删除 11 条引文不支持其关系标签、主体或对象细节的事实（胆囊炎→超声、脓毒症→血培养、急性心梗→心电图、非急症独立级别、肺炎→咳嗽、张力性气胸→极度呼吸困难鉴别、AAD→血压不对称鉴别、ACS→心电图鉴别、发热→头颅CT、脓毒症→意识改变、超声心动图→内膜片）。
+- 删除引文未直接支持的全部编辑性限定：RECOMMENDED_TEST 的 `priority`、TREATS 的 `urgency`、SUPPORTS 的 `strength`、MAY_INDICATE 的 `risk`、PRESENTS_WITH 的 `typicality`。
+- 扩写/替换关键引文（胸痛危险分层、呼吸困难、肺炎、哮喘、检查、治疗、分诊级别定义与判定依据、支持/检查产出）；中文分诊级别引文包含级别表头，ESI 级别定位补充级别上下文。
+- 10 条 `HAS_RISK_FACTOR` 改标 `assertion_type=inferred` 并逐条写明推断 rationale；当前为 167 条 explicit + 10 条 inferred，全部仍为 `ai-draft`。
+- `find.severe_sudden_dyspnea` 的标签改为“极度呼吸困难 / Severe dyspnea”，保留 id 兼容；`fact.acs.recommended_test.bnp` 改为 `fact.chest_pain.recommended_test.bnp`（主体为胸痛）。
+- 复核与导出：`validate --strict` PASS 135/177/9；`audit_quotes` 177/177 + ICD 9/9；61 项测试通过；Neo4j 导出 135 节点 / 177 关系 / 14 谓词、27 个 CSV，10 个查询用例离线一致。
 
-- 删除 `fact.ape.red_flag.hypoxemia`：引文只描述“氧饱和度下降”，未将其定义为危险信号。
-- 删除 `fact.ape.distinguished_by.hypoxemia`：引文没有说明该发现可鉴别 APE。
-- 删除 `fact.ape.differentiated_from.tension`：引文只并列描述 APE 与张力性气胸，未说明“需鉴别”。
-- 删除 `fact.ape.disposition.admit`：引文写“应住院或门诊抗凝治疗”，不能把住院作为唯一典型处置。
-- 将血气分析建议的主体从 `cond.acs` 改为 `cc.chest_pain`，与引文的“高危胸痛患者”一致。
-- 修正 5 条 ESI `HAS_LEVEL` 的引文，分别使用定义各级资源需求的原文；不再用“五级分诊量表”这一总述支撑每一级。
-- 删除 `fact.hypoxemia.supports.ape` 的 `strength=moderate` 限定，以及 `fact.dyspnea.may_indicate.ape`、`fact.fever.may_indicate.pneumonia` 的 `risk=high` 限定：这些限定没有被引文直接定级。
+## 评审模式与边界
 
-事实总数由 192 变为 188。修正不是“让指标通过”的调参，而是删除/收窄引文不支持的断言；round 2 必须重新独立评审。
-
-## 评审流程
-
-1. 把 `review_packet.md` 和一份 `review_template.csv` 副本分别交给评审者 A、B；两人不讨论、不交换评分。
-2. 评审者把副本命名为 `review_a.csv` / `review_b.csv`，逐条填写：
-   - `correct`：主体、关系、客体和限定条件均得到引文支持，且无明显临床歧义。
-   - `partial`：核心关系成立，但缺少重要限定、引文只间接支持或表述不够精确。
-   - `error`：引文不支持、主客体错误或关系方向错误。
-   - `comment` 可写简短理由；**不要填写患者信息**。
-3. 评审者不要查看 `sample_manifest.json`，也不要参考另一名评审者的评分。
-4. 将两份 CSV 放回本目录，运行评估：
-
-```bash
-python scripts/m1_05_evaluate.py \
-  --sample evaluation/m1-05/sample.json \
-  --a evaluation/m1-05/review_a.csv \
-  --b evaluation/m1-05/review_b.csv \
-  --json > report.json
-```
-
-退出码：`0` 通过、`1` 未达 gate、`2` 输入缺失/格式错误/两份文件完全相同。评估器不会生成或修改评审意见。
-
-## 指标与 gate
-
-- 每位评审：`correct / partial / error` 计数、严格正确率、宽松正确率（`partial` 计 0.5）。
-- 评审者间一致性：observed agreement、Cohen's kappa、unanimous correct/error、disagreements。
-- P/R/F1：以 A 为参考/B 为预测及反向的逐类指标与 macro-F1；这是**评审者间一致性**，不是外部 gold standard 上的抽取性能。
-- Gate：两位评审的严格正确率均 ≥0.9，且 `unanimous_correct_rate` ≥0.9。未通过时必须修数据，不得修改指标或样本以“凑通过”。
-
-## 限制
-
-- 本包是覆盖导向的分层样本，不是按事实总体患病率加权，不能外推为全图准确率。
-- 样本只覆盖当前 188 条事实中的 20 条；结论仅对这 20 条负责。
-- 全部事实仍为 `ai-draft`；M1-05 的人类评审也不能替代临床上线前的完整审核。
-- 当前没有真实 Neo4j 实例参与本评估；M1-05 不评估图数据库性能。
-- 在真实评审完成前，仓库中不得出现伪造的 `review_a.csv`、`review_b.csv` 或 `report.json`。
+- 当前 round 3 的评审模式是 **agent-team**：两名独立智能体评审者分别只读自己的评审包与评分模板，独立给出 verdict/comment；不从 manifest 或原始事实索引取信息，不互相讨论。评审意见和报告已归档。`reviewer-c` / `reviewer-d` 作为 A/B 的内部角色标识记录。
+- 评审者的判定为 `correct`（主体、关系、客体、限定条件均被引文支持且无重大歧义）、`partial`（核心成立但限定/表述不精确或仅间接支持）、`error`（引文不支持或主客体/关系错误）。`inferred` 事实按引文 + rationale 判断，不把推断误当原文直述。
+- 本包是覆盖导向的分层样本，不是按事实总体患病率加权；结论仅对这 20 条负责，不能外推为全图准确率。P/R/F1 是两个评审者之间的一致性指标，不是外部 gold standard 上的抽取性能。
+- 内部评审通过不等于临床验证；全部事实保持 `ai-draft`，临床专家审核仍是独立事项。当前没有真实 Neo4j 实例参与本评估；M1-05 不评估图数据库性能。
+- gate 未过时必须修数据，不得改指标、改样本或伪造评分；历史评分不得套用到后续样本。

@@ -28,7 +28,7 @@ find.right_lower_quadrant_pain,Finding,右下腹痛,Right lower quadrant pain,,s
 find.right_upper_quadrant_pain,Finding,右上腹痛,Right upper quadrant pain,,symptom,
 find.severe_hypertension,Finding,血压明显升高,Severe hypertension,,vital_sign,
 find.severe_pain_with_diaphoresis,Finding,不明原因的严重疼痛伴大汗（脐以上）,Severe unexplained pain with diaphoresis above the umbilicus,,symptom,true
-find.severe_sudden_dyspnea,Finding,突发极度呼吸困难,Severe sudden dyspnea,,symptom,true
+find.severe_sudden_dyspnea,Finding,极度呼吸困难,Severe dyspnea,,symptom,true
 find.shock,Finding,休克,Shock,,sign,true
 find.spo2_below_80,Finding,SpO2 < 80%且呼吸急促,SpO2 below 80% with tachypnea,,vital_sign,true
 find.sputum,Finding,咳痰,Sputum,,symptom,

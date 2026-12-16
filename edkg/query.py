@@ -215,7 +215,8 @@ def query_complaint(
                 "risk": (condition.get("properties") or {}).get("risk"),
                 "icd10": _icd10_view(icd10_by_condition.get(condition_id)),
                 "may_indicate": {
-                    "risk": (condition_fact.get("qualifiers") or {}).get("risk"),
+                    "risk": (condition_fact.get("qualifiers") or {}).get("risk")
+                    or (condition.get("properties") or {}).get("risk"),
                     "evidence": _evidence_ids([condition_fact], book),
                 },
                 "presentations": _relation_items(graph, presentation_facts, book),

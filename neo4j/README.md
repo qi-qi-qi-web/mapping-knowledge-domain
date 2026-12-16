@@ -13,9 +13,9 @@ python scripts/export_neo4j.py --out neo4j
 | 路径 | 内容 |
 |---|---|
 | `neo4j/import/nodes_*.csv` | 13 类实体，共 135 行 |
-| `neo4j/import/rels_*.csv` | 15 个谓词，共 188 行 |
+| `neo4j/import/rels_*.csv` | 14 个谓词，共 177 行 |
 | `neo4j/setup.cypher` | 唯一约束与检索索引 |
-| `neo4j/import.cypher` | 28 条 `LOAD CSV WITH HEADERS` 导入语句 |
+| `neo4j/import.cypher` | 27 条 `LOAD CSV WITH HEADERS` 导入语句 |
 
 脚本会清空 `neo4j/import/*.csv` 后重写；两次导出内容字节一致。节点使用 `:Entity:<Type>` 双标签，关系使用静态谓词类型（如 `:MAY_INDICATE`），关系属性保留 `source_id`、`locator`、`quote`、`confidence`、`review_status`、`assertion_type`、`extracted_by`、`extracted_at` 与 qualifier。
 
@@ -34,7 +34,7 @@ python scripts/export_neo4j.py --out neo4j
 
    ```cypher
    MATCH (n) RETURN count(n) AS nodes;          // 期望 135
-   MATCH ()-[r]->() RETURN count(r) AS rels;    // 期望 188
+   MATCH ()-[r]->() RETURN count(r) AS rels;    // 期望 177
    ```
 
 4. 用 [`queries/README.md`](../queries/README.md) 中的 10 个用例查询。

@@ -4,8 +4,7 @@ fact.esi.scale.has_level.2,scale.esi_v4_2005,level.esi.2,src.us.ahrq.esi.v4.2005
 fact.esi.scale.has_level.3,scale.esi_v4_2005,level.esi.3,src.us.ahrq.esi.v4.2005,"Chapter 3, Introduction to the Emergency Severity Index",ESI level-3 patients are predicted to require two or more resources,0.99,ai-draft,explicit,manual-curation,2026-11-23
 fact.esi.scale.has_level.4,scale.esi_v4_2005,level.esi.4,src.us.ahrq.esi.v4.2005,"Chapter 3, Introduction to the Emergency Severity Index",ESI level-4 patients are predicted to require one resource,0.99,ai-draft,explicit,manual-curation,2026-11-23
 fact.esi.scale.has_level.5,scale.esi_v4_2005,level.esi.5,src.us.ahrq.esi.v4.2005,"Chapter 3, Introduction to the Emergency Severity Index",ESI level-5 patients are predicted to require no resources,0.99,ai-draft,explicit,manual-curation,2026-11-23
-fact.scale.has_level.1,scale.cn_4level_2018,level.cn4.1,src.cn.triage.2018,§3.1 预检分诊级别,本标准按病情危急程度分为四级,0.99,ai-draft,explicit,manual-curation,2026-10-29
-fact.scale.has_level.2,scale.cn_4level_2018,level.cn4.2,src.cn.triage.2018,§3.1 预检分诊级别,本标准按病情危急程度分为四级,0.99,ai-draft,explicit,manual-curation,2026-10-29
-fact.scale.has_level.3,scale.cn_4level_2018,level.cn4.3,src.cn.triage.2018,§3.1 预检分诊级别,本标准按病情危急程度分为四级,0.99,ai-draft,explicit,manual-curation,2026-10-29
-fact.scale.has_level.4,scale.cn_4level_2018,level.cn4.4,src.cn.triage.2018,§3.1 预检分诊级别,本标准按病情危急程度分为四级,0.99,ai-draft,explicit,manual-curation,2026-10-29
-fact.scale.has_level.non_emergency,scale.cn_4level_2018,level.cn4.non_emergency,src.cn.triage.2018,§3.1 预检分诊级别,非急症患者具有慢性或非常轻微的症状,0.99,ai-draft,explicit,manual-curation,2026-10-29
+fact.scale.has_level.1,scale.cn_4level_2018,level.cn4.1,src.cn.triage.2018,§3.1 预检分诊级别,Ⅰ级为急危患者，需要立即得到救治。急危患者是指正在或即将发生生命威胁或病情恶化，需要立即进行积极干预。,0.99,ai-draft,explicit,manual-curation,2026-10-29
+fact.scale.has_level.2,scale.cn_4level_2018,level.cn4.2,src.cn.triage.2018,§3.1 预检分诊级别,Ⅱ级为急重患者，往往评估与救治同时进行。急重患者是指病情危重或迅速恶化，如不能进行即刻治疗则危及生命或造成严重的器官功能衰竭，或短时间内进行治疗可对预后产生重大影响。,0.99,ai-draft,explicit,manual-curation,2026-10-29
+fact.scale.has_level.3,scale.cn_4level_2018,level.cn4.3,src.cn.triage.2018,§3.1 预检分诊级别,Ⅲ级为急症患者，需要在短时间内得到救治。急症患者存在潜在的生命威胁，如短时间内不进行干预，病情可能进展至威胁生命或产生十分不利的结局。,0.99,ai-draft,explicit,manual-curation,2026-10-29
+fact.scale.has_level.4,scale.cn_4level_2018,level.cn4.4,src.cn.triage.2018,§3.1 预检分诊级别,Ⅳ级为亚急症或非急症患者。亚急症患者存在潜在的严重性，此级别患者到达急诊一段时间内如未给予治疗，患者情况可能会恶化或出现不利的结局，或症状加重及持续时间延长；非急症患者具有慢性或非常轻微的症状，即便等待较长时间再进行治疗也不会对结局产生大的影响。,0.99,ai-draft,explicit,manual-curation,2026-10-29

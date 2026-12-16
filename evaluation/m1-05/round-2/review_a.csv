@@ -1,0 +1,21 @@
+sample_id,verdict,comment
+M105-01,correct,引文明确不具备大血管介入和手术能力的机构应建立急性主动脉夹层转诊机制，与context一致；转诊去向即具备能力医院，支持典型去向。
+M105-02,partial,引文只说按病情危急程度分为四级，未出现Ⅱ级或急重名称及定义，仅间接支持。
+M105-03,correct,引文称出现瘀斑或紫癜样皮疹很可能是脑膜炎，支持皮疹为脑膜炎危险信号，与note提示一致。
+M105-04,correct,引文“Ⅳ级患者在普通诊疗区顺序就诊”直接支持Ⅳ级归属普通诊疗区，定位表2相符。
+M105-05,partial,引文仅支持急性胸痛包含ACS，未体现risk=high的高危限定，且属截取半句。
+M105-06,partial,§5.1.1与引文支持直接PCI用于STEMI再灌注，但urgency=immediate未在引文说明，ACS对象需靠context限定为STEMI。
+M105-07,correct,引文明确急诊科是胸痛中心建设主要参与者，支持参与角色。
+M105-08,correct,引文“高危胸痛患者可通过血气分析快速评估循环灌注”与context逐字对应，支持推荐动脉血气分析。
+M105-09,correct,§5.3急性肺栓塞引文“尽快进行抗凝治疗”，支持抗凝治疗APE及urgency=immediate。
+M105-10,correct,定位§4.5为CTA检查，引文述主动脉管腔内发现动脉内膜片提示夹层或壁间血肿，支持CTA检查产出该征象。
+M105-11,correct,引文“中等程度的非心源性胸痛”即§3表1所列Ⅲ级急症的判定条目，criterion_type=artificial与表列标准相符。
+M105-12,correct,引文“甚或晕厥、猝死”表明晕厥为APE可能表现而非典型，支持typicality=variable。
+M105-13,correct,引文在ACS病史询问中将血脂异常列为心血管危险因素，支持ACS危险因素关系。
+M105-14,correct,表1引文“ECG提示急性心肌梗死”直接支持该心电图表现是急性心肌梗死的支持证据，强度强可接受。
+M105-15,partial,引文支持疑似胆道疾病（急性胆囊炎属之）应行超声检查，但未支持priority=urgent，且原文为疑似语境。
+M105-16,partial,引文仅并列描述ACS、AAD、APE的症状差异，可间接推知需鉴别，未直接表述ACS需鉴别APE。
+M105-17,partial,引文仅称APE为急性肺动脉综合征主体，未直接说明胸痛可能提示APE，亦未支持risk=high。
+M105-18,partial,引文“表现为极度呼吸困难”支持该表现，但未提突发，鉴别依据关系亦为间接推断。
+M105-19,correct,引文“发作性胸部闷痛、压迫感或憋闷感”与客体逐字对应，属ACS主要表现，typicality=typical成立。
+M105-20,correct,引文“those who are likely to require one resource are level 4”直接支持该级别判定规则，criterion_type=algorithm相符。

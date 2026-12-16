@@ -1,6 +1,6 @@
 # ED-ConsultKG 构建方案
 
-> 版本：v0.2（M1 进行中）｜日期：2026-11-04｜性质：可行性方案 + 已落地的 M0/M1 增量说明
+> 版本：v0.2（M1 进行中）｜更新：2026-12-16｜性质：可行性方案 + 已落地的 M0/M1 增量说明
 > 行为准则见 [`Agent.md`](../Agent.md)；变更记录见 [`DEVLOG.md`](../DEVLOG.md)；待办见 [`TODO.md`](../TODO.md)。
 
 ---
@@ -259,31 +259,34 @@ python -m edkg query --complaint 胸痛 --scale esi_v4_2005
 
 | 项目 | 结果 |
 |---|---|
-| 导出 | `edkg/neo4j.py`：13 类实体、15 个谓词、28 个 CSV；`neo4j/import.cypher` 用 28 条 `LOAD CSV WITH HEADERS`，无 APOC |
+| 导出 | `edkg/neo4j.py`：13 类实体、14 个谓词、27 个 CSV；`neo4j/import.cypher` 用 27 条 `LOAD CSV WITH HEADERS`，无 APOC |
 | 图模型 | 节点 `:Entity:<Type>` 双标签；关系使用静态谓词类型；provenance/qualifier 作为关系属性 |
 | 用例 | `queries/01…10_*.cypher` 10 个只读查询；`queries/cases.json` 固定参数；`queries/expected.json` 离线夹具 |
-| 当前结果 | 135 节点 / 188 关系；用例行数 9/11/5/2/6/11/12/8/20/6 |
+| 当前结果 | 135 节点 / 177 关系（M1-05 修正后）；用例行数 9/11/5/1/6/11/12/8/19/6 |
 | 离线校验 | `python scripts/verify_neo4j_queries.py` 通过：10 个用例与 JSONL 参考实现一致 |
 | 环境限制 | 本机无 Neo4j/`cypher-shell`，Docker daemon 未启动，`dist.neo4j.org` 403；**未在真实 Neo4j 实例执行导入** |
-| 质量门 | validate 0/0；57 项测试；事实 188/188 + ICD 9/9 引文命中；7/7 来源 HTTP 200 |
+| 质量门 | M1-04 时点 57 项测试（当前 61 项）；当前 validate 0/0；事实 177/177 + ICD 9/9 引文命中；7/7 来源 HTTP 200 |
 | 边界 | 导出是单向投影，不反向修改 JSONL；未做 Neo4j 性能/生产验证；全部 `ai-draft` |
 
 实现文件：`edkg/neo4j.py`、`edkg/neo4j_cases.py`、`scripts/export_neo4j.py`、`scripts/verify_neo4j_queries.py`、`queries/README.md`、`neo4j/README.md`。
 
-### 6.9 M1-05：质量评估工具与双人评审包（2026-11-20，受 B-01 阻塞）
+### 6.9 M1-05：质量评估、修正与 round 3 内部评审（2026-12-16）
 
 | 项目 | 结果 |
 |---|---|
-| 抽样 | round 2 从 188 条事实中抽 20 条；固定 seed `20261120`；按 predicate 分层（每层 1 条，覆盖 15 个谓词），再从最大层补 5 条；最终 shuffle |
+| 抽样 | round 3 从 177 条事实中抽 20 条；固定 seed `20261120`；按 predicate 分层（每层 1 条，覆盖 14 个谓词），再从最大层补足至 20 条；最终 shuffle |
 | 样本边界 | 覆盖导向，不是按事实总体患病率加权；结论仅对这 20 条负责，不能外推为全图准确率 |
-| 评审材料 | `evaluation/m1-05/sample.json`、`sample_manifest.json`（仅审计，评审时隐藏）、`review_packet.md`、`review_template.csv`；round 1 历史在 `evaluation/m1-05/round-1/` |
+| 评审材料 | `evaluation/m1-05/sample.json`、`sample_manifest.json`（仅审计，评审时隐藏）、`review_packet.md`（含 `assertion_type` 与 `inferred` 的 rationale）、`review_template.csv`、`review_a.csv`、`review_b.csv`、`report.json`；`round-1/`、`round-2/`、`round-3/` 保存历史与当前归档 |
 | 工具 | `edkg/quality.py`；`scripts/m1_05_sample.py`；`scripts/m1_05_evaluate.py`；4 项新测试，总 61 项 |
 | 指标 | 每位评审 strict/lenient 正确率；observed agreement、Cohen's kappa；A↔B 双向逐类 P/R/F1 与 macro-F1（评审者间一致性，不是外部 gold standard） |
 | gate | 两位严格正确率均 ≥0.9，且 unanimous_correct_rate ≥0.9；未过则修数据，不改指标 |
-| 当前状态 | round 1 已运行但 gate 未通过（A 65%、B 85%、κ -0.0127），评审者身份/独立性未记录，只作内部历史；已修正 4 条事实并重抽 round 2 样本；**等待两名独立人类评审；没有质量通过结论，M1-05 不得标 `[x]`** |
-| 禁止 | AI 自查/两个 AI 代理冒充盲评；伪造 `review_a.csv`/`review_b.csv`/`report.json`；把合成测试标签当真实评审 |
+| 历史 | round 1：A 13/7/0（65%）、B 17/3/0（85%），κ -0.0127，gate 未通过；round 2：A 13/7/0（65%）、B 11/9/0（55%），κ 0.7938，unanimous correct 11/20，gate 未通过；旧评分均归档，不得套用到后续样本 |
+| round 3 当前状态 | **agent-team 内部评审 gate 通过**：A correct 18/partial 2/error 0（strict 90%、lenient 95%）；B 19/1/0（95%、97.5%）；observed 95%、κ 0.6429、unanimous correct 18/20、双向 macro-F1 0.8198；残余 partial 为 M105-08（仅 A 判 partial）与 M105-20（两人判 partial） |
+| 数据修正 | 两轮共 192→177：round 1 删除 4 条低支持关系/处置事实并修正 ESI 引文；round 2 后删除 11 条低支持事实、去除无引文编辑性限定、扩写关键引文；10 条 `HAS_RISK_FACTOR` 改 `inferred` 并附 rationale（167 explicit + 10 inferred） |
+| 评审模式与边界 | round 3 由用户指定的两名独立智能体评审者完成（模式 `agent-team`）；不能写成“人类盲评/临床验证”，全部事实仍 `ai-draft`；临床专家审核仍是独立事项 |
+| 禁止 | 伪造评审/报告/指标；把合成测试标签当真实评审；把历史分数套到新样本；把内部 AI QA 写成临床验证 |
 
-实现文件：`edkg/quality.py`、`scripts/m1_05_sample.py`、`scripts/m1_05_evaluate.py`、`evaluation/m1-05/README.md`、`evaluation/m1-05/round-1/README.md`。
+实现文件：`edkg/quality.py`、`scripts/m1_05_sample.py`、`scripts/m1_05_evaluate.py`、`evaluation/m1-05/README.md`、`evaluation/m1-05/round-1/README.md`、`evaluation/m1-05/round-2/README.md`、`evaluation/m1-05/round-3/`。
 
 ---
 
@@ -320,7 +323,7 @@ python -m edkg query --complaint 胸痛 --scale esi_v4_2005
 | 引文审计 | 失败数 0 | 116/116 | 100% |
 | 来源状态 | 事实只引 verified | 通过 | 保持 |
 | 重复三元组 | 0 | 0 | 0 |
-| 人工抽检 | 正确率 | 未做 | ≥90%（20 条样本） |
+| 质量抽检 | 正确率 | round 1/2 gate 未通过 | 独立评审 gate；当前 round 3 内部 AI 评审通过，不能替代临床审核 |
 | 临床审核 | Kappa/通过率 | 未做 | 专家介入后报告 |
 
 ---
@@ -329,7 +332,7 @@ python -m edkg query --complaint 胸痛 --scale esi_v4_2005
 
 ### 8.1 L1 建图质量（M0/M1）
 
-- 正确性：分层随机抽 20–100 条事实，双人盲评“正确/部分正确/错误”；报告 P/R/F1、通过率、Cohen's Kappa。
+- 正确性：分层随机抽 20–100 条事实，两名独立评审者（人类，或用户指定的智能体团队，按 `Agent.md` 记录模式）评“正确/部分正确/错误”；报告 P/R/F1、通过率、Cohen's Kappa。
 - 覆盖率：目标主诉/病种/流程阶段是否都有事实；中文术语命中率（后续用 CCKS/CHIP 语料）。
 - 一致性：矛盾三元组比例、重复率、孤立实体比例。
 - 可追溯性：provenance 完整率、引文审计通过率。
@@ -350,7 +353,7 @@ python -m edkg query --complaint 胸痛 --scale esi_v4_2005
 ### 8.4 统计与伦理
 
 - 每组 ≥5 随机种子；配对 t/Wilcoxon；95% CI；多任务 Bonferroni。
-- 人工评审盲法；Kappa ≥0.6 才采信。
+- 独立评审盲法（人类优先；用户指定智能体团队时记录 `agent-team` 模式）；Kappa ≥0.6 才采信；内部 AI 评审不等同于临床验证。
 - MIMIC 等受限数据只用于评测，不进公开图谱；涉及真实病历须伦理审查。
 - 所有系统输出须医生复核；本仓库不提供临床建议。
 
@@ -361,7 +364,7 @@ python -m edkg query --complaint 胸痛 --scale esi_v4_2005
 | 阶段 | 目标 | 规模目标 | 验收 |
 |---|---|---|---|
 | **M0（已完成）** | 治理文档 + Schema + 胸痛 MVP + 校验/查询/审计/CI | 80 实体 / 116 事实 | 本页 6.4 全通过 |
-| **M1（进行中）** | ESI 五级 + 危险区阈值、WHO ICD-10 9 条映射、呼吸困难/腹痛/发热 3 个主诉、Neo4j 导出 + 10 个查询用例已完成；M1-05 样本/评估工具已就绪、等待双人人类评审；待办：双人评审、专科会诊 | 当前 135 / 188；目标 300+ / 800+ | 两套量表独立可查；ICD 映射可回溯；引文 100%；新增测试；M1-05 在 B-01 完成前不得声称通过 |
+| **M1（进行中）** | ESI 五级 + 危险区阈值、WHO ICD-10 9 条映射、呼吸困难/腹痛/发热 3 个主诉、Neo4j 导出 + 10 个查询用例已完成；M1-05 round 3 智能体团队内部评审通过；待办：专科会诊、低危病种结构化、临床专家审核 | 当前 135 / 177；目标 300+ / 800+ | 两套量表独立可查；ICD 映射可回溯；引文 100%；新增测试；M1-05 仅报告内部 QA 通过，不声称临床验证 |
 | M2 | 10 主诉、30+ 高危病种；LLM 候选抽取 + HITL 队列；L1/L2 评估 | 2k+ 实体 / 8k+ 事实 | 抽检通过率 ≥90%；无候选来源进入事实 |
 | M3 | 大规模扩展；GraphRAG/路径检索；DDXPlus/MIMIC 评测；论文产出 | 10k+ 实体 / 50k+ 关系 | 可复现实验、DUA/伦理合规、统计方案落地 |
 
@@ -390,7 +393,7 @@ data/kg/facts.jsonl       事实
 edkg/                     零依赖工具链（loader/validate/query/stats/neo4j/quality/CLI）
 queries/                  10 个只读 Cypher 用例 + 参数/期望结果
 neo4j/                    生成的 import CSV、setup/import Cypher
-evaluation/m1-05/         round 2 样本/评审包 + round 1 历史记录
+evaluation/m1-05/         round 3 样本/评审包/报告 + round 1/2 历史记录
 scripts/                  来源核验、引文审计、Neo4j 导出/校验、质量评估
 tests/                    单元测试与负例
 .github/workflows/ci.yml  离线 CI
@@ -419,5 +422,5 @@ tests/                    单元测试与负例
 2. M1-02（已完成）：WHO ICD-10 核验，9 个胸痛病种逐条映射，8 个编码，ACS 无单一码。
 3. M1-03（已完成）：新增呼吸困难/腹痛/发热 3 个主诉，逐病种补来源；M1-03 结束时 135 实体 / 192 事实。
 4. M1-04（已完成）：Neo4j/Cypher 导出 + 10 个查询用例；离线与 JSONL 参考结果一致；未在真实 Neo4j 实例执行。
-5. M1-05（工具/样本已完成，验收阻塞）：round 1 未通过且评审者身份未记录；已修正 4 条关系/处置事实、重抽 round 2 样本；等待两名独立人类评审，在 B-01 完成前不得报告质量通过，不得标 `[x]`。
+5. M1-05（已完成内部质量评审）：round 1/2 gate 未通过并归档；两轮修正 192→177 后，round 3 由用户指定的两名独立智能体评审者完成，模式 `agent-team`，A 90%/B 95%、κ 0.6429、unanimous correct 18/20，gate 通过；报告见 `evaluation/m1-05/README.md`。该结论是内部 AI 质量检查，不是人类盲评或临床验证。
 6. M2 起再考虑 LLM 抽取、HITL 与下游评测；任何一步都不得绕过 `Agent.md` 的红线。

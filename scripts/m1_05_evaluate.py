@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate two independent M1-05 human review files."""
+"""Evaluate two independent M1-05 review files."""
 
 from __future__ import annotations
 
@@ -64,7 +64,7 @@ def _print_report(report: dict) -> None:
 
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
-    parser = argparse.ArgumentParser(description="Evaluate M1-05 human reviews")
+    parser = argparse.ArgumentParser(description="Evaluate M1-05 independent reviews")
     parser.add_argument("--root", type=Path, default=root)
     parser.add_argument(
         "--sample",

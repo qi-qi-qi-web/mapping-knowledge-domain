@@ -46,15 +46,15 @@
   - 覆盖：呼吸困难 4 high + 1 medium；腹痛 2 high + 1 medium；发热 3 high + 1 low；每个主诉 5–6 条主诉级检查。
   - 验收（M1-03 时点）：查询 CLI 支持三主诉；每个病种有来源 + 引文；新增 4 项查询测试；总计 49 项测试；事实 192 条。
 - [x] **M1-04** Neo4j/Cypher 导出 + 10 个查询用例
-  - 已完成：`edkg/neo4j.py` 确定性导出 135 节点/188 关系（M1-05 修正后）/13 类节点/15 谓词、28 个 CSV；`neo4j/import.cypher` 无 APOC；`queries/01…10_*.cypher` 10 个只读用例 + `cases.json` + `expected.json`；`scripts/export_neo4j.py` / `scripts/verify_neo4j_queries.py`。
-  - 验收：导出可重复；10 个用例与 JSONL 参考实现一致（9/11/5/2/6/11/12/8/20/6 行）；新增 8 项测试，总 57 项。
+  - 已完成：`edkg/neo4j.py` 确定性导出 135 节点/177 关系（M1-05 两轮修正后）/13 类节点/14 谓词、27 个 CSV；`neo4j/import.cypher` 无 APOC；`queries/01…10_*.cypher` 10 个只读用例 + `cases.json` + `expected.json`；`scripts/export_neo4j.py` / `scripts/verify_neo4j_queries.py`。
+  - 验收：导出可重复；10 个用例与 JSONL 参考实现一致（9/11/5/1/6/11/12/8/19/6 行）；新增 8 项测试，总 57 项（M1-04 时点；当前 61 项）。
   - 限制：本机无 Neo4j/`cypher-shell`，Docker daemon 未启动，`dist.neo4j.org` 403；**未在真实 Neo4j 实例执行导入**，不得写成运行验证通过。
-- [!] **M1-05** M1 质量评估（round 1 未通过；round 2 待双人人类评审，受 B-01 阻塞）
-  - 已完成：`edkg/quality.py`、`scripts/m1_05_sample.py`、`scripts/m1_05_evaluate.py`；`evaluation/m1-05/` 的 round 2 20 条分层样本（seed `20261120`，覆盖 15 个谓词）、评审包、空白评分表、说明；`round-1/` 保留历史；新增 4 项测试，总 61 项。
-  - round 1：A correct 13/partial 7/error 0（strict 65%）、B 17/3/0（85%）；κ -0.0127；gate 未通过；评审 CSV 无姓名/角色，不能确认独立临床人员，只作内部历史。
-  - 数据修正：删除 4 条引文不支持其关系标签/单一处置的事实（APE 低氧危险信号、APE-张力性气胸鉴别、APE 低氧鉴别依据、APE 住院处置）；修正 5 条 ESI 级别引文；事实数 192→188；round 2 样本已重抽。
-  - 验收：两名独立人类完成 round 2 “正确/部分/错误”评审后，运行评估器；正确率 ≥90%，报告 P/R/F1、Kappa。**当前没有通过结论，不得标 `[x]`，不得用 AI 自查或合成标签代替，不得把 round 1 分数套到 round 2。**
-  - 说明：P/R/F1 是评审者间一致性，不是外部 gold standard；样本为覆盖导向，不能外推全图。
+- [x] **M1-05** M1 质量评估（round 3 智能体团队内部评审通过；不是临床验证）
+  - 已完成：`edkg/quality.py`、`scripts/m1_05_sample.py`、`scripts/m1_05_evaluate.py`；`evaluation/m1-05/` 的 round 3 20 条分层样本（seed `20261120`，覆盖 14 个谓词，177 条事实）、评审包、评分、`report.json`；`round-1/`、`round-2/` 归档历史；新增 4 项测试，总 61 项。
+  - 历史：round 1 A 13/7/0、B 17/3/0，κ -0.0127，gate 未通过；round 2 A 13/7/0、B 11/9/0，κ 0.7938，gate 未通过（unanimous correct 11/20）。
+  - 数据修正：round 1 删除 4 条关系/处置事实并修正 ESI 引文（192→188）；round 2 后删除 11 条低支持事实、去除无引文编辑性限定、扩写引文、10 条危险因素改 inferred（188→177，167 explicit + 10 inferred）。
+  - round 3（评审模式 `agent-team`）：A correct 18/partial 2/error 0（strict 90%、lenient 95%）；B 19/1/0（95%、97.5%）；observed 95%、κ 0.6429、unanimous correct 18/20、macro-F1 0.8198；两名独立智能体评审者完成，报告见 `evaluation/m1-05/report.json`；gate 通过。
+  - 验收与边界：最低 strict 正确率 ≥90% 且 unanimous correct ≥90%；P/R/F1 是评审者间一致性，不是外部 gold standard；样本为覆盖导向，不能外推全图；内部 AI 质量评审不等同于人类盲评或临床验证，残留 2 条非阻断 partial 记入 README。
 - [ ] **M1-06** 病种级专科会诊
   - 只在指南明确写“应请 XX 科”时添加 `CONSULT`；不得推断。
   - 验收：每条会诊事实有引文；无来源的写 TODO。
@@ -84,7 +84,7 @@
 
 ## 阻塞/等待
 
-- [!] **B-01 临床专家审核**：需要急诊/心内科专家双人独立评审；M1-05 round 1 已运行但 gate 未通过、评审者身份未记录，已重抽 round 2 样本等待评审者；在此之前所有事实保持 `ai-draft`，M1-05 不得标 `[x]`。
+- [!] **B-01 临床专家审核**：上线前仍需急诊/心内科及临床编码员独立审核；M1-05 的智能体团队内部评审已完成（见 `evaluation/m1-05/README.md`），但不等同于临床验证；所有事实保持 `ai-draft`。
 - [!] **B-02 MIMIC-IV-ED**：CITI 培训 + PhysioNet DUA；未完成前不使用、不提交任何记录级数据。
 - [!] **B-03 第三方许可证**：DDXPlus、TriageAgent、PrimeKG、CMeKG 的许可证/版本需逐个核验；未核验前保持 `candidate`。
 - [x] **B-04 WHO ICD 编码**：已完成 9 条逐病种核验（8 个编码 + ACS 无单一码）；不做全量/批量导出；映射待临床编码员复核。

@@ -25,7 +25,8 @@ class QualitySampleTests(unittest.TestCase):
         items = first["sample"]["items"]
         self.assertEqual(SAMPLE_SIZE, len(items))
         self.assertEqual(SAMPLE_SIZE, len({item["sample_id"] for item in items}))
-        self.assertEqual(15, len({item["predicate"] for item in items}))
+        predicate_count = len({fact["predicate"] for fact in self.data.facts})
+        self.assertEqual(predicate_count, len({item["predicate"] for item in items}))
         for item in items:
             self.assertNotIn("fact_id", item)
             self.assertNotIn("confidence", item)
@@ -33,6 +34,9 @@ class QualitySampleTests(unittest.TestCase):
             self.assertTrue(item["object_label"])
             self.assertTrue(item["quote"])
             self.assertIn(item["source_id"], self.data.source_by_id)
+            self.assertIn(item["assertion_type"], {"explicit", "inferred"})
+            if item["assertion_type"] == "inferred":
+                self.assertTrue(item["rationale"])
 
     def test_manifest_maps_each_sample_to_its_fact(self) -> None:
         package = build_sample(self.data)

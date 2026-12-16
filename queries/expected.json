@@ -4,7 +4,7 @@
       "condition_id": "cond.aad",
       "icd10": "I71.0",
       "label_zh": "急性主动脉夹层",
-      "quote": "以急性主动脉夹层（acute aortic dissection，AAD）为主的急性主动脉综合征",
+      "quote": "急性胸痛病因繁多、病情严重性差异极大，不仅包括急性冠状动脉综合征（acutecoronarysyndrome，ACS）、以急性主动脉夹层（acuteaorticdissection，AAD）为主的急性主动脉综合征（acuteaorticsyndrome,AAS）、以急性肺栓塞（acutepulmonaryembolism，APE）为主的“急性肺动脉综合征”及张力性气胸（tensionpneumothorax）等高危胸痛，也包括稳定性冠心病、胃食管反流病、肋间神经痛、神经官能症等中低危胸痛",
       "risk": "high",
       "source_id": "src.cn.chest_pain.2019"
     },
@@ -12,7 +12,7 @@
       "condition_id": "cond.acs",
       "icd10": null,
       "label_zh": "急性冠状动脉综合征",
-      "quote": "不仅包括急性冠状动脉综合征（acute coronary syndrome，ACS）",
+      "quote": "急性胸痛病因繁多、病情严重性差异极大，不仅包括急性冠状动脉综合征（acutecoronarysyndrome，ACS）、以急性主动脉夹层（acuteaorticdissection，AAD）为主的急性主动脉综合征（acuteaorticsyndrome,AAS）、以急性肺栓塞（acutepulmonaryembolism，APE）为主的“急性肺动脉综合征”及张力性气胸（tensionpneumothorax）等高危胸痛，也包括稳定性冠心病、胃食管反流病、肋间神经痛、神经官能症等中低危胸痛",
       "risk": "high",
       "source_id": "src.cn.chest_pain.2019"
     },
@@ -20,7 +20,7 @@
       "condition_id": "cond.acute_mi",
       "icd10": "I21.9",
       "label_zh": "急性心肌梗死",
-      "quote": "持续时间超过20 min未缓解，需考虑急性心肌梗死的可能性",
+      "quote": "ACS症状主要包括发作性胸部闷痛、压迫感或憋闷感，甚或濒死感，部分患者可放射至上肢、后背部或颈部，劳累、情绪激动、气候骤变等均可诱发，持续数分钟至数十分钟，休息或硝酸甘油可缓解，持续时间超过20min未缓解，需考虑急性心肌梗死的可能性",
       "risk": "high",
       "source_id": "src.cn.chest_pain.2019"
     },
@@ -28,7 +28,7 @@
       "condition_id": "cond.ape",
       "icd10": "I26.9",
       "label_zh": "急性肺栓塞",
-      "quote": "以急性肺栓塞（acute pulmonary embolism，APE）为主的“急性肺动脉综合征”",
+      "quote": "急性胸痛病因繁多、病情严重性差异极大，不仅包括急性冠状动脉综合征（acutecoronarysyndrome，ACS）、以急性主动脉夹层（acuteaorticdissection，AAD）为主的急性主动脉综合征（acuteaorticsyndrome,AAS）、以急性肺栓塞（acutepulmonaryembolism，APE）为主的“急性肺动脉综合征”及张力性气胸（tensionpneumothorax）等高危胸痛，也包括稳定性冠心病、胃食管反流病、肋间神经痛、神经官能症等中低危胸痛",
       "risk": "high",
       "source_id": "src.cn.chest_pain.2019"
     },
@@ -44,7 +44,7 @@
       "condition_id": "cond.gerd",
       "icd10": "K21.9",
       "label_zh": "胃食管反流病",
-      "quote": "也包括稳定性冠心病、胃食管反流病、肋间神经痛、神经官能症等中低危胸痛",
+      "quote": "急性胸痛病因繁多、病情严重性差异极大，不仅包括急性冠状动脉综合征（acutecoronarysyndrome，ACS）、以急性主动脉夹层（acuteaorticdissection，AAD）为主的急性主动脉综合征（acuteaorticsyndrome,AAS）、以急性肺栓塞（acutepulmonaryembolism，APE）为主的“急性肺动脉综合征”及张力性气胸（tensionpneumothorax）等高危胸痛，也包括稳定性冠心病、胃食管反流病、肋间神经痛、神经官能症等中低危胸痛",
       "risk": "low",
       "source_id": "src.cn.chest_pain.2019"
     },
@@ -52,7 +52,7 @@
       "condition_id": "cond.neurosis",
       "icd10": "F48.9",
       "label_zh": "神经官能症",
-      "quote": "也包括稳定性冠心病、胃食管反流病、肋间神经痛、神经官能症等中低危胸痛",
+      "quote": "急性胸痛病因繁多、病情严重性差异极大，不仅包括急性冠状动脉综合征（acutecoronarysyndrome，ACS）、以急性主动脉夹层（acuteaorticdissection，AAD）为主的急性主动脉综合征（acuteaorticsyndrome,AAS）、以急性肺栓塞（acutepulmonaryembolism，APE）为主的“急性肺动脉综合征”及张力性气胸（tensionpneumothorax）等高危胸痛，也包括稳定性冠心病、胃食管反流病、肋间神经痛、神经官能症等中低危胸痛",
       "risk": "low",
       "source_id": "src.cn.chest_pain.2019"
     },
@@ -60,7 +60,7 @@
       "condition_id": "cond.stable_cad",
       "icd10": "I25.1",
       "label_zh": "稳定性冠心病",
-      "quote": "也包括稳定性冠心病、胃食管反流病、肋间神经痛、神经官能症等中低危胸痛",
+      "quote": "急性胸痛病因繁多、病情严重性差异极大，不仅包括急性冠状动脉综合征（acutecoronarysyndrome，ACS）、以急性主动脉夹层（acuteaorticdissection，AAD）为主的急性主动脉综合征（acuteaorticsyndrome,AAS）、以急性肺栓塞（acutepulmonaryembolism，APE）为主的“急性肺动脉综合征”及张力性气胸（tensionpneumothorax）等高危胸痛，也包括稳定性冠心病、胃食管反流病、肋间神经痛、神经官能症等中低危胸痛",
       "risk": "medium",
       "source_id": "src.cn.chest_pain.2019"
     },
@@ -68,7 +68,7 @@
       "condition_id": "cond.tension_pneumothorax",
       "icd10": "J93.0",
       "label_zh": "张力性气胸",
-      "quote": "及张力性气胸（tension pneumothorax）等高危胸痛",
+      "quote": "急性胸痛病因繁多、病情严重性差异极大，不仅包括急性冠状动脉综合征（acutecoronarysyndrome，ACS）、以急性主动脉夹层（acuteaorticdissection，AAD）为主的急性主动脉综合征（acuteaorticsyndrome,AAS）、以急性肺栓塞（acutepulmonaryembolism，APE）为主的“急性肺动脉综合征”及张力性气胸（tensionpneumothorax）等高危胸痛，也包括稳定性冠心病、胃食管反流病、肋间神经痛、神经官能症等中低危胸痛",
       "risk": "high",
       "source_id": "src.cn.chest_pain.2019"
     }
@@ -134,14 +134,14 @@
       "condition_id": "cond.pneumonia",
       "icd10": null,
       "label_zh": "肺炎",
-      "presentations": 4,
+      "presentations": 3,
       "red_flags": 0
     },
     {
       "condition_id": "cond.sepsis",
       "icd10": null,
       "label_zh": "脓毒症",
-      "presentations": 3,
+      "presentations": 2,
       "red_flags": 1
     },
     {
@@ -158,7 +158,7 @@
       "condition_label": "急性主动脉夹层",
       "finding_id": "find.bp_asymmetry",
       "finding_label": "双侧肢体血压差别较大",
-      "quote": "双侧肢体血压差别较大",
+      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛，可伴血压明显升高、双侧肢体血压差别较大等",
       "source_id": "src.cn.chest_pain.2019"
     },
     {
@@ -166,7 +166,7 @@
       "condition_label": "急性主动脉夹层",
       "finding_id": "find.tearing_chest_back_pain",
       "finding_label": "持续撕裂样胸背痛",
-      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛",
+      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛，可伴血压明显升高、双侧肢体血压差别较大等",
       "source_id": "src.cn.chest_pain.2019"
     },
     {
@@ -174,7 +174,7 @@
       "condition_label": "急性肺栓塞",
       "finding_id": "find.syncope",
       "finding_label": "晕厥",
-      "quote": "甚或晕厥、猝死",
+      "quote": "APE常伴呼吸困难或咯血，常同时合并氧饱和度下降，甚或晕厥、猝死",
       "source_id": "src.cn.chest_pain.2019"
     },
     {
@@ -182,31 +182,22 @@
       "condition_label": "张力性气胸",
       "finding_id": "find.cyanosis",
       "finding_label": "发绀",
-      "quote": "缺氧严重者出现发绀、甚至窒息",
+      "quote": "张力性气胸患者表现为极度呼吸困难，缺氧严重者出现发绀、甚至窒息",
       "source_id": "src.cn.chest_pain.2019"
     },
     {
       "condition_id": "cond.tension_pneumothorax",
       "condition_label": "张力性气胸",
       "finding_id": "find.severe_sudden_dyspnea",
-      "finding_label": "突发极度呼吸困难",
-      "quote": "张力性气胸患者表现为极度呼吸困难",
+      "finding_label": "极度呼吸困难",
+      "quote": "张力性气胸患者表现为极度呼吸困难，缺氧严重者出现发绀、甚至窒息",
       "source_id": "src.cn.chest_pain.2019"
     }
   ],
   "04_condition_workup": [
     {
       "context": null,
-      "priority": "immediate",
-      "quote": "所有胸痛患者在首次医疗接触后应在10 min内完成心电图检查",
-      "source_id": "src.cn.chest_pain.2019",
-      "test_id": "test.ecg_12lead",
-      "test_label": "十二导联心电图",
-      "timing": "within_10min"
-    },
-    {
-      "context": null,
-      "priority": "urgent",
+      "priority": null,
       "quote": "cTn不仅是诊断急性心肌梗死（acute myocardial infarction，AMI）最常用的标志物",
       "source_id": "src.cn.chest_pain.2019",
       "test_id": "test.hs_troponin",
@@ -216,9 +207,9 @@
   ],
   "05_complaint_workup": [
     {
-      "context": null,
-      "priority": "urgent",
-      "quote": "必要时动脉血气分析并观察以判断严重程度",
+      "context": "严重或恶化的呼吸状况",
+      "priority": null,
+      "quote": "严重或恶化的呼吸状况患者应行动脉血气分析（ABGs），以更精确地量化PaO2和PaCO2，诊断刺激过度通气的酸碱紊乱，并计算肺泡-动脉氧分压差",
       "source_id": "src.msd.dyspnea.2025",
       "test_id": "test.arterial_blood_gas",
       "test_label": "动脉血气分析",
@@ -226,8 +217,8 @@
     },
     {
       "context": null,
-      "priority": "urgent",
-      "quote": "超声心动图",
+      "priority": null,
+      "quote": "心力衰竭爆裂音、S3奔马律、中心或外周容量超负荷的体征（如颈静脉怒张、外周水肿）端坐呼吸或夜间阵发性呼吸困难胸部X光检查BNP检测超声心动图",
       "source_id": "src.msd.dyspnea.2025",
       "test_id": "test.bedside_echo",
       "test_label": "床旁超声心动图",
@@ -235,8 +226,8 @@
     },
     {
       "context": null,
-      "priority": "urgent",
-      "quote": "BNP检测",
+      "priority": null,
+      "quote": "心力衰竭爆裂音、S3奔马律、中心或外周容量超负荷的体征（如颈静脉怒张、外周水肿）端坐呼吸或夜间阵发性呼吸困难胸部X光检查BNP检测超声心动图",
       "source_id": "src.msd.dyspnea.2025",
       "test_id": "test.bnp",
       "test_label": "脑钠肽/氨基末端脑钠肽前体",
@@ -244,7 +235,7 @@
     },
     {
       "context": null,
-      "priority": "urgent",
+      "priority": null,
       "quote": "多数患者需要进行脉搏氧饱和度检测，除了症状可以明确地用已知慢性疾病的轻度加重来解释外，还需行胸片检查。",
       "source_id": "src.msd.dyspnea.2025",
       "test_id": "test.chest_xray",
@@ -252,18 +243,18 @@
       "timing": "unspecified"
     },
     {
-      "context": null,
-      "priority": "urgent",
-      "quote": "应行CT血管造影或通气/灌注扫描",
+      "context": "胸片、心电图诊断不明确且肺栓塞中高危险",
+      "priority": null,
+      "quote": "胸片、心电图诊断不明确，肺栓塞有中高危险（根据临床预测规则）的患者，应行CT血管造影或通气/灌注扫描",
       "source_id": "src.msd.dyspnea.2025",
       "test_id": "test.cta",
       "test_label": "CT血管造影",
       "timing": "unspecified"
     },
     {
-      "context": "与胸片联合评估",
-      "priority": "urgent",
-      "quote": "胸片、心电图诊断不明确，肺栓塞有中高危险（根据临床预测规则）的患者，应行CT血管造影或通气/灌注扫描。",
+      "context": "成人患者，除非临床可排除心肌缺血",
+      "priority": null,
+      "quote": "通常成人患者需要进行心电图，检查心肌缺血（如果高度怀疑，还需要进行血清心肌标志物的检测），除非在临床上可以排除心肌缺血",
       "source_id": "src.msd.dyspnea.2025",
       "test_id": "test.ecg_12lead",
       "test_label": "十二导联心电图",
@@ -277,9 +268,9 @@
       "context": null,
       "intervention_id": "int.analgesia",
       "intervention_label": "有效镇痛",
-      "quote": "应尽快给予有效镇痛（可适当肌注或静脉应用阿片类药物）",
+      "quote": "应尽快给予有效镇痛（可适当肌注或静脉应用阿片类药物）、控制心率和血压（建议静脉应用β受体阻滞剂），控制夹层发展，降低主动脉夹层破裂的风险",
       "source_id": "src.cn.chest_pain.2019",
-      "urgency": "immediate"
+      "urgency": null
     },
     {
       "condition_id": "cond.aad",
@@ -317,7 +308,7 @@
       "context": "无禁忌证者发病24 h内",
       "intervention_id": "int.beta_blocker",
       "intervention_label": "β受体阻滞剂",
-      "quote": "无禁忌证的患者应在发病24 h内常规服用，并逐渐加量",
+      "quote": "其他药物治疗包括：(1)β受体阻滞剂。既有利于缩小梗死面积改善心室重构，又能减少心力衰竭发生、心源性猝死、再发心肌梗死、恶性心律失常等事件，可显著降低患者的病死率并改善患者预后[30]。无禁忌证的患者应在发病24h内常规服用，并逐渐加量",
       "source_id": "src.cn.chest_pain.2019",
       "urgency": null
     },
@@ -327,9 +318,9 @@
       "context": "STEMI再灌注",
       "intervention_id": "int.pci",
       "intervention_label": "直接经皮冠状动脉介入治疗",
-      "quote": "包括直接PCI（primary PCI，PPCI）、转运PCI或静脉溶栓治疗",
+      "quote": "明确STEMI的患者可根据现实条件选择合适的再灌注策略[24]，包括直接PCI（primaryPCI，PPCI）、转运PCI或静脉溶栓治疗",
       "source_id": "src.cn.chest_pain.2019",
-      "urgency": "immediate"
+      "urgency": null
     },
     {
       "condition_id": "cond.acs",
@@ -337,7 +328,7 @@
       "context": "STEMI再灌注",
       "intervention_id": "int.thrombolysis",
       "intervention_label": "静脉溶栓",
-      "quote": "包括直接PCI（primary PCI，PPCI）、转运PCI或静脉溶栓治疗",
+      "quote": "明确STEMI的患者可根据现实条件选择合适的再灌注策略[24]，包括直接PCI（primaryPCI，PPCI）、转运PCI或静脉溶栓治疗",
       "source_id": "src.cn.chest_pain.2019",
       "urgency": null
     },
@@ -347,9 +338,9 @@
       "context": null,
       "intervention_id": "int.anticoagulation",
       "intervention_label": "抗凝治疗",
-      "quote": "尽快进行抗凝治疗",
+      "quote": "对于高危肺栓塞患者，应尽快完成床旁超声检查，尽快进行抗凝治疗",
       "source_id": "src.cn.chest_pain.2019",
-      "urgency": "immediate"
+      "urgency": null
     },
     {
       "condition_id": "cond.ape",
@@ -379,7 +370,7 @@
       "intervention_label": "胸腔穿刺减压",
       "quote": "待确诊后应立即施行胸腔穿刺术",
       "source_id": "src.cn.chest_pain.2019",
-      "urgency": "immediate"
+      "urgency": null
     }
   ],
   "07_triage_criteria": [
@@ -540,7 +531,7 @@
       "other_id": "cond.ape",
       "other_label": "急性肺栓塞",
       "predicate": "DIFFERENTIATED_FROM",
-      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛，可伴血压明显升高、双侧肢体血压差别较大等；APE常伴呼吸困难或咯血，常同时合并氧饱和度下降，甚或晕厥、猝死",
+      "quote": "胸痛三联CTA可同时鉴别ACS、AAD、APE三种高危胸痛",
       "source_id": "src.cn.chest_pain.2019",
       "subject_id": "cond.aad"
     },
@@ -549,7 +540,7 @@
       "other_id": "cond.acs",
       "other_label": "急性冠状动脉综合征",
       "predicate": "DIFFERENTIATED_FROM",
-      "quote": "ACS症状主要包括发作性胸部闷痛、压迫感或憋闷感，甚或濒死感，部分患者可放射至上肢、后背部或颈部，劳累、情绪激动、气候骤变等均可诱发，持续数分钟至数十分钟，休息或硝酸甘油可缓解，持续时间超过20 min未缓解，需考虑急性心肌梗死的可能性；AAD及大血管疾病多表现为持续撕裂样胸、背痛，可伴血压明显升高、双侧肢体血压差别较大等",
+      "quote": "胸痛三联CTA可同时鉴别ACS、AAD、APE三种高危胸痛",
       "source_id": "src.cn.chest_pain.2019",
       "subject_id": "cond.acs"
     },
@@ -557,17 +548,8 @@
       "object_id": "find.bp_asymmetry",
       "other_id": "find.bp_asymmetry",
       "other_label": "双侧肢体血压差别较大",
-      "predicate": "DISTINGUISHED_BY",
-      "quote": "要注意血压数值及四肢血压是否对称",
-      "source_id": "src.cn.chest_pain.2019",
-      "subject_id": "cond.aad"
-    },
-    {
-      "object_id": "find.bp_asymmetry",
-      "other_id": "find.bp_asymmetry",
-      "other_label": "双侧肢体血压差别较大",
       "predicate": "HAS_RED_FLAG",
-      "quote": "双侧肢体血压差别较大",
+      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛，可伴血压明显升高、双侧肢体血压差别较大等",
       "source_id": "src.cn.chest_pain.2019",
       "subject_id": "cond.aad"
     },
@@ -576,7 +558,7 @@
       "other_id": "find.tearing_chest_back_pain",
       "other_label": "持续撕裂样胸背痛",
       "predicate": "HAS_RED_FLAG",
-      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛",
+      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛，可伴血压明显升高、双侧肢体血压差别较大等",
       "source_id": "src.cn.chest_pain.2019",
       "subject_id": "cond.aad"
     },
@@ -603,7 +585,7 @@
       "other_id": "level.cn4.2",
       "other_label": "Ⅱ级 急重",
       "predicate": "LEVEL_CRITERION",
-      "quote": "急性心梗、急性肺栓塞、主动脉夹层",
+      "quote": "Ⅱ级急重病情危重或迅速恶化，如短时间内不能进行治疗则危及生命或造成严重的器官功能衰竭；或者短时间内进行治疗可对预后产生重大影响，比如溶栓、解毒等心率:150~180次/min或40~50次/min收缩压：>200mmHg或70~80mmHgSpO2：80%~90%且呼吸急促（经吸氧不能改善）发热伴粒细胞减少POCT指标ECG提示急性心肌梗死气道风险:严重呼吸困难/气道不能保护循环障碍，皮肤湿冷花斑，灌注差/怀疑脓毒症昏睡（强烈刺激下有防御反应）急性脑卒中类似心脏因素的胸痛不明原因的严重疼痛伴大汗（脐以上）胸腹疼痛，已有证据表明或高度怀疑以下疾病：急性心梗、急性肺栓塞、主动脉夹层",
       "source_id": "src.cn.triage.2018",
       "subject_id": "level.cn4.2"
     },
@@ -612,7 +594,7 @@
       "other_id": "cc.chest_pain",
       "other_label": "胸痛",
       "predicate": "MAY_INDICATE",
-      "quote": "以急性主动脉夹层（acute aortic dissection，AAD）为主的急性主动脉综合征",
+      "quote": "急性胸痛病因繁多、病情严重性差异极大，不仅包括急性冠状动脉综合征（acutecoronarysyndrome，ACS）、以急性主动脉夹层（acuteaorticdissection，AAD）为主的急性主动脉综合征（acuteaorticsyndrome,AAS）、以急性肺栓塞（acutepulmonaryembolism，APE）为主的“急性肺动脉综合征”及张力性气胸（tensionpneumothorax）等高危胸痛，也包括稳定性冠心病、胃食管反流病、肋间神经痛、神经官能症等中低危胸痛",
       "source_id": "src.cn.chest_pain.2019",
       "subject_id": "cc.chest_pain"
     },
@@ -621,7 +603,7 @@
       "other_id": "find.bp_asymmetry",
       "other_label": "双侧肢体血压差别较大",
       "predicate": "PRESENTS_WITH",
-      "quote": "可伴血压明显升高、双侧肢体血压差别较大等",
+      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛，可伴血压明显升高、双侧肢体血压差别较大等",
       "source_id": "src.cn.chest_pain.2019",
       "subject_id": "cond.aad"
     },
@@ -630,7 +612,7 @@
       "other_id": "find.severe_hypertension",
       "other_label": "血压明显升高",
       "predicate": "PRESENTS_WITH",
-      "quote": "可伴血压明显升高、双侧肢体血压差别较大等",
+      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛，可伴血压明显升高、双侧肢体血压差别较大等",
       "source_id": "src.cn.chest_pain.2019",
       "subject_id": "cond.aad"
     },
@@ -639,7 +621,7 @@
       "other_id": "find.tearing_chest_back_pain",
       "other_label": "持续撕裂样胸背痛",
       "predicate": "PRESENTS_WITH",
-      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛",
+      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛，可伴血压明显升高、双侧肢体血压差别较大等",
       "source_id": "src.cn.chest_pain.2019",
       "subject_id": "cond.aad"
     },
@@ -675,7 +657,7 @@
       "other_id": "find.bp_asymmetry",
       "other_label": "双侧肢体血压差别较大",
       "predicate": "SUPPORTS",
-      "quote": "可伴血压明显升高、双侧肢体血压差别较大等",
+      "quote": "AAD及大血管疾病多表现为持续撕裂样胸、背痛，可伴血压明显升高、双侧肢体血压差别较大等",
       "source_id": "src.cn.chest_pain.2019",
       "subject_id": "find.bp_asymmetry"
     },
@@ -693,7 +675,7 @@
       "other_id": "int.analgesia",
       "other_label": "有效镇痛",
       "predicate": "TREATS",
-      "quote": "应尽快给予有效镇痛（可适当肌注或静脉应用阿片类药物）",
+      "quote": "应尽快给予有效镇痛（可适当肌注或静脉应用阿片类药物）、控制心率和血压（建议静脉应用β受体阻滞剂），控制夹层发展，降低主动脉夹层破裂的风险",
       "source_id": "src.cn.chest_pain.2019",
       "subject_id": "int.analgesia"
     },
@@ -718,27 +700,27 @@
   ],
   "10_source_coverage": [
     {
-      "facts": 93,
+      "facts": 88,
       "source_id": "src.cn.chest_pain.2019"
     },
     {
-      "facts": 23,
-      "source_id": "src.msd.fever.2026"
-    },
-    {
-      "facts": 21,
+      "facts": 20,
       "source_id": "src.cn.triage.2018"
     },
     {
-      "facts": 21,
+      "facts": 20,
       "source_id": "src.msd.dyspnea.2025"
+    },
+    {
+      "facts": 20,
+      "source_id": "src.msd.fever.2026"
     },
     {
       "facts": 17,
       "source_id": "src.us.ahrq.esi.v4.2005"
     },
     {
-      "facts": 13,
+      "facts": 12,
       "source_id": "src.msd.acute_abdominal_pain.2024"
     }
   ]

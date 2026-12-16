@@ -1,8 +1,9 @@
 """M1-05 quality-evaluation helpers.
 
 The sample is intentionally deterministic: one random fact per predicate plus
-five additional facts from the largest predicate strata.  This is a coverage
-sample, not a prevalence-weighted estimate of the whole graph.  Human reviewers
+additional facts from the largest predicate strata until the sample reaches
+twenty.  This is a coverage sample, not a prevalence-weighted estimate of the
+whole graph. Independent reviewers (human or designated AI-agent reviewers)
 must work independently; this module never creates or fabricates review labels.
 """
 
@@ -128,6 +129,8 @@ def build_sample(
                 "source_title": str(source.get("title", source_id)),
                 "locator": str(provenance["locator"]),
                 "quote": str(provenance["quote"]),
+                "assertion_type": str(provenance.get("assertion_type", "explicit")),
+                "rationale": str(provenance.get("rationale", "")),
             }
         )
         manifest_items.append({"sample_id": sample_id, "fact_id": str(fact["id"])})
@@ -146,13 +149,15 @@ def build_sample(
         "sample_size": size,
         "seed": seed,
         "method": (
-            "predicate-stratified: one fact per predicate stratum, then five "
-            "additional facts from the largest strata; within-stratum random "
-            "selection; item order shuffled"
+            "predicate-stratified: one fact per predicate stratum, then "
+            f"{size - len(predicates)} additional facts from the largest strata; "
+            "within-stratum random selection; item order shuffled"
         ),
         "notes": (
             "Coverage-oriented sample; not a prevalence-weighted estimate. "
-            "Reviewers must assess each item independently."
+            "Reviewers must assess each item independently. An item marked "
+            "assertion_type=inferred is an explicit inference and must be judged "
+            "using the cited evidence plus its stated rationale."
         ),
         "strata": strata,
         "items": items,
@@ -324,6 +329,7 @@ def evaluate_reviews(
         "notes": [
             "P/R/F1 are inter-reviewer agreement metrics; there is no external gold standard.",
             "A failed gate must be fixed by correcting data, not by changing the metrics.",
-            "This report is only valid when both reviewers are independent humans.",
+            "This report is only valid when both reviewers work independently; "
+            "record who produced each review when the report is used.",
         ],
     }

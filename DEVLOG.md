@@ -5,6 +5,63 @@
 
 ---
 
+## 2026-12-16 | M1-05 round 2 失败、数据修正与 round 3 智能体团队内部评审通过
+
+### 背景
+
+- 按用户明确指示，M1-05 采用智能体团队协作完成评审并继续推进；不将该安排表述为数据、图谱或质量流程的阻塞项。本仓库仍不得把智能体评审写成“人类盲评”或“临床验证”。
+- round 2（188 条事实中抽 20 条）：A correct 13 / partial 7 / error 0（strict 65.0%，lenient 82.5%）；B correct 11 / partial 9 / error 0（strict 55.0%，lenient 77.5%）；observed agreement 90.0%，κ 0.7938，unanimous correct 11/20（55.0%），gate **未通过**。
+- round 2 反馈集中在：引文截断丢失限定（分诊级别、高危胸痛、住院/门诊）、关系标签或主体过宽（红标、需鉴别、鉴别依据、检查主体）、无来源的优先/紧急限定，以及部分疾病表现/检查引文不支持对应对象。
+
+### 完成
+
+- [x] 归档 round 2：`evaluation/m1-05/round-2/`；旧评分未套用到新样本。
+- [x] 数据修正 188→177（167 explicit + 10 inferred；谓词 15→14）：
+  - 删除 11 条低支持事实：`fact.cholecystitis.recommended_test.ultrasound`、`fact.sepsis.recommended_test.blood_culture`、`fact.acute_mi.recommended_test.ecg`、`fact.scale.has_level.non_emergency`、`fact.pneumonia.presents.cough`、`fact.tension.distinguished_by.severe_dyspnea`、`fact.aad.distinguished_by.bp_asymmetry`、`fact.acs.distinguished_by.ecg`、`fact.fever.recommended_test.head_ct`、`fact.sepsis.presents.altered_consciousness`、`fact.echo.yields.intimal_flap`。
+  - 去除引文未直接支持的编辑性限定：RECOMMENDED_TEST `priority`、TREATS `urgency`、SUPPORTS `strength`、MAY_INDICATE `risk`、PRESENTS_WITH `typicality`；查询的 risk 回退到 Condition 实体属性。
+  - 扩写/替换关键引文：胸痛危险分层、呼吸困难检查、肺炎/哮喘表现、分诊级别定义与判定依据、支持/产出、治疗；中文分诊级别引文包含级别表头，ESI 定位补充级别上下文。
+  - 10 条 `HAS_RISK_FACTOR` 改 `assertion_type=inferred` 并逐条写 `rationale`；评审包展示 assertion_type 与 rationale。
+  - `find.severe_sudden_dyspnea` 标签改“极度呼吸困难 / Severe dyspnea”；`fact.acs.recommended_test.bnp` 改为 `fact.chest_pain.recommended_test.bnp`。
+- [x] 工具更新：`edkg/quality.py`、`scripts/m1_05_sample.py`、`scripts/m1_05_evaluate.py` 支持评审模式记录、独立评审者说明、inferred rationale 展示、动态谓词分层；新增/更新断言，总 61 项测试通过。
+- [x] 重抽 round 3：20/177 条、14 个 predicate strata、seed `20261120`；评审包与模板写入 `evaluation/m1-05/`。
+- [x] 两名独立智能体评审者完成 round 3；第三方智能体仅按原文裁决分歧的方法保留在工具说明中，本轮报告记录评审模式 `agent-team`。
+- [x] round 3 结果归档到 `evaluation/m1-05/round-3/` 与根目录文件：A correct 18/partial 2/error 0（strict 90.0%，lenient 95.0%）；B 19/1/0（95.0%，97.5%）；observed 95.0%，κ 0.6429，unanimous correct 18/20（90.0%），A↔B 双向 macro-F1 0.8198；gate **通过**。
+- [x] 更新 README/Agent/TODO/PLAN/SCHEMA/MVP/Neo4j 与查询说明，M1-05 标为内部质量评审完成；`B-01` 仅保留临床专家审核作为上线前独立事项。
+
+### 决策
+
+| 编号 | 决策 | 理由 |
+|---|---|---|
+| D-047 | 按用户指定采用 `agent-team` 内部评审：两名独立智能体评审者、匿名 manifest、报告记录模式 | 用户明确指定协作评审形式；同时保持评审可追溯，不把它包装成人类盲评 |
+| D-048 | 删除而非降级 11 条低支持事实；去除无引文编辑性限定；扩写关键引文 | 关系/限定本身也是断言；先修数据，不改指标或样本 |
+| D-049 | 10 条风险因素改 `inferred` 并附 rationale，评审包展示推断说明 | 来源只提供危险因素，不直接断言某病种因果风险；显式标推断比删除有价值信息更诚实 |
+| D-050 | round 3 gate 通过后才将 M1-05 标 `[x]`（内部 QA） | 前两轮失败、旧分数不得套用；内部完成不等于临床验证 |
+| D-051 | 残余 M105-08、M105-20 两条 partial 记为非阻断维护项 | 指标已通过 gate；不为追分临时改样本或评分 |
+| D-052 | 临床专家审核仍是独立上线前事项，全部事实保持 `ai-draft` | 智能体评审不能替代临床审核 |
+
+### 验证
+
+- `python -m edkg validate --strict`：**PASS，135 实体 / 177 事实 / 9 条 ICD-10，0 错误 0 警告**。
+- `python -m unittest discover -s tests -q`：**61 项通过**。
+- `python scripts/export_neo4j.py --out neo4j`：135 节点 / 177 关系 / 13 类 / 14 谓词、27 个 CSV。
+- `python scripts/verify_neo4j_queries.py`：10 个用例通过，行数 9/11/5/1/6/11/12/8/19/6。
+- `python scripts/audit_quotes.py --cafile data/raw/cacert.pem`：事实 177/177 + ICD 9/9，failures 0。
+- `python scripts/verify_sources.py --cafile data/raw/cacert.pem`：7/7 HTTP 200。
+- `python scripts/m1_05_evaluate.py ...`：退出码 0；round 3 gate 通过；指标见 `evaluation/m1-05/report.json`。
+
+### 提交
+
+- 基线：`338e2f5b70f3a2fbb168bcb442b32d5a9b2aeac1`（M1-05 round 1 修正提交）。
+- 本轮提交信息：`M1-05: complete internal agent-team quality review and corrections`；提交后以远端 `main` 为准，不 force、不伪造。
+
+### 遗留/阻塞
+
+- 全部事实仍 `ai-draft`；未经临床专家审核，不得用于真实患者诊疗。
+- 残余非阻断 partial：M105-08（仅 A 判 partial，高危限定）与 M105-20（两人判 partial，“十二导联”表述）；记录为后续维护项。
+- 真实 Neo4j 实例导入/性能验证仍未做；20 条覆盖导向样本不能外推全图准确率。
+
+---
+
 ## 2026-11-23 | M1-05 round 1 评审反馈与数据修正
 
 ### 背景

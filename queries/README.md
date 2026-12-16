@@ -17,12 +17,12 @@
 | 01 | 主诉鉴别 | `complaint_id=cc.chest_pain` | 9 | 主诉 → `MAY_INDICATE` 病种、危险度、ICD-10、来源/引文 |
 | 02 | 高危病种 | 无 | 11 | 全部 `risk=high` 病种及其表现/红旗计数 |
 | 03 | 主诉相关红旗 | `complaint_id=cc.chest_pain` | 5 | 主诉候选病种的 `HAS_RED_FLAG` |
-| 04 | 病种检查 | `condition_id=cond.acute_mi` | 2 | 病种级 `RECOMMENDED_TEST` |
+| 04 | 病种检查 | `condition_id=cond.acute_mi` | 1 | 病种级 `RECOMMENDED_TEST` |
 | 05 | 主诉检查 | `complaint_id=cc.dyspnea` | 6 | 主诉级 `RECOMMENDED_TEST` |
 | 06 | 治疗选项 | `complaint_id=cc.chest_pain` | 11 | 候选病种的 `TREATS` |
 | 07 | 分诊指标 | `scale_id=esi_v4_2005` | 12 | ESI 五级与 `LEVEL_CRITERION` |
 | 08 | ICD-10 病种 | 无 | 8 | 有 `Condition.icd10` 的病种 |
-| 09 | 病种证据 | `condition_id=cond.aad` | 20 | 病种相关的全部事实与 provenance |
+| 09 | 病种证据 | `condition_id=cond.aad` | 19 | 病种相关的全部事实与 provenance |
 | 10 | 来源覆盖 | 无 | 6 | 按 `source_id` 统计事实数 |
 
 行数随数据增删变化；以 `python scripts/verify_neo4j_queries.py` 的当前输出为准。
@@ -42,7 +42,7 @@ python scripts/verify_neo4j_queries.py
 
 1. 启动一个本地 Neo4j 实例，把 `neo4j/import/*.csv` 复制到该实例的 `import` 目录。
 2. 在 Neo4j Browser / `cypher-shell` 执行 `neo4j/setup.cypher`。
-3. 执行 `neo4j/import.cypher`；脚本用 28 条 `LOAD CSV WITH HEADERS`，不依赖 APOC。
+3. 执行 `neo4j/import.cypher`；脚本用 27 条 `LOAD CSV WITH HEADERS`，不依赖 APOC。
 4. 打开任一 `*.cypher`，按 `cases.json` 设置参数，例如：
 
    ```cypher

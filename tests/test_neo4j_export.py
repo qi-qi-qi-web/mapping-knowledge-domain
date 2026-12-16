@@ -33,9 +33,9 @@ class Neo4jExportTests(unittest.TestCase):
             self.counts,
             {
                 "nodes": 135,
-                "relationships": 188,
+                "relationships": 177,
                 "node_types": 13,
-                "predicates": 15,
+                "predicates": 14,
             },
         )
 
@@ -63,12 +63,12 @@ class Neo4jExportTests(unittest.TestCase):
                 self.assertTrue(row["object"])
                 self.assertTrue(row["source_id"])
                 fact_ids.append(row["fact_id"])
-        self.assertEqual(len(fact_ids), 188)
-        self.assertEqual(len(set(fact_ids)), 188)
+        self.assertEqual(len(fact_ids), 177)
+        self.assertEqual(len(set(fact_ids)), 177)
 
     def test_import_script_is_static_and_reset_free(self) -> None:
         script = (self.out / "import.cypher").read_text(encoding="utf-8")
-        self.assertEqual(script.count("LOAD CSV WITH HEADERS"), 28)
+        self.assertEqual(script.count("LOAD CSV WITH HEADERS"), 27)
         self.assertIn("MERGE (n:Entity:Condition {id: row.id})", script)
         self.assertIn("MERGE (s)-[r:MAY_INDICATE {fact_id: row.fact_id}]->(o)", script)
         self.assertIn("file:///nodes_condition.csv", script)
@@ -134,7 +134,7 @@ class Neo4jExportTests(unittest.TestCase):
             },
         )
         self.assertEqual(len(expected["10_source_coverage"]), 6)
-        self.assertEqual(sum(row["facts"] for row in expected["10_source_coverage"]), 188)
+        self.assertEqual(sum(row["facts"] for row in expected["10_source_coverage"]), 177)
 
 
 if __name__ == "__main__":

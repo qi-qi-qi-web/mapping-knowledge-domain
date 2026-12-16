@@ -16,7 +16,7 @@ class StatsTests(unittest.TestCase):
 
     def test_minimum_m1_size(self) -> None:
         self.assertGreaterEqual(self.stats["entity_count"], 135)
-        self.assertGreaterEqual(self.stats["fact_count"], 188)
+        self.assertGreaterEqual(self.stats["fact_count"], 177)
 
     def test_provenance_is_complete(self) -> None:
         self.assertEqual(self.stats["provenance_coverage"], 1.0)
@@ -24,7 +24,7 @@ class StatsTests(unittest.TestCase):
 
     def test_all_facts_are_ai_draft(self) -> None:
         self.assertEqual(self.stats["review_statuses"], {"ai-draft": self.stats["fact_count"]})
-        self.assertEqual(self.stats["assertion_types"], {"explicit": self.stats["fact_count"]})
+        self.assertEqual(self.stats["assertion_types"], {"explicit": 167, "inferred": 10})
 
     def test_all_active_sources_are_cited(self) -> None:
         self.assertEqual(

@@ -26,7 +26,7 @@ def _json_text(value: object) -> str:
 
 def _packet_text(sample: dict) -> str:
     lines = [
-        "# M1-05 双人盲评包",
+        "# M1-05 双人独立评审包",
         "",
         f"- 生成日期：{sample['generated_on']}",
         f"- 抽样总体：{sample['population_size']} 条事实",
@@ -37,8 +37,11 @@ def _packet_text(sample: dict) -> str:
         "## 评审说明",
         "",
         "请两名评审者各自独立完成，不要互相讨论，也不要查看 `sample_manifest.json`。",
+        "评审者可以是人工评审者或团队指定的智能体评审者；两者都只依据本包给出的来源、定位、引文和推断说明核验。",
         "每条事实只判断三选一：`correct`（正确）、`partial`（部分正确）、`error`（错误）。",
         "依据页面给出的来源、定位和引文判断；不要用自身记忆补全引文未支持的内容。",
+        "`assertion_type=explicit` 表示引文直接支持该事实；`assertion_type=inferred` 表示这是明确标注的推断，应结合引文与 `rationale` 判断推断链是否合理。",
+        "不要因为事实是推断就自动判错；也不要将被标注为推断的结论当作引文原话。",
         "评审者 A 填 `review_a.csv`，评审者 B 填 `review_b.csv`；不要交换或覆盖文件。",
         "",
         "## 待评事实",
@@ -58,9 +61,12 @@ def _packet_text(sample: dict) -> str:
                 f"- 来源：{item['source_title']}（`{item['source_id']}`）",
                 f"- 定位：{item['locator']}",
                 f"- 引文：> {item['quote']}",
+                f"- 断言类型：{item.get('assertion_type', 'explicit')}",
                 "",
             ]
         )
+        if item.get("rationale"):
+            lines.insert(-1, f"- 推断说明：{item['rationale']}")
         qualifiers = item.get("qualifiers") or {}
         if qualifiers:
             rendered = ", ".join(f"`{key}`={value}" for key, value in sorted(qualifiers.items()))
@@ -73,7 +79,7 @@ def _packet_text(sample: dict) -> str:
             "- `partial`：核心关系对，但缺少重要限定，或引文只间接支持，或表述不够精确。",
             "- `error`：引文不支持该关系，主客体错误，或关系方向错误。",
             "",
-            "本包只用于评审准备；在两名独立人类完成评审前，M1-05 不得标记为通过。",
+            "本包只用于 M1-05 内部质量评审；在两名独立评审者完成评审前，不得将本轮标记为通过。",
             "",
         ]
     )

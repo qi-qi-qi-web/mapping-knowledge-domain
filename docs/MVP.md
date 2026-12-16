@@ -21,8 +21,8 @@
 | 治疗 | 胸痛：PCI、溶栓、抗血小板、抗凝、β受体阻滞剂、镇痛、胸腔穿刺减压、胸腔闭式引流；腹痛：急诊手术、镇痛；发热：经验性抗生素 |
 | 组织 | 胸痛中心（院前急救/急诊科/心内科）；不具备 PCI/大血管手术/引流能力时转诊 |
 | 编码 | WHO ICD-10：9 个胸痛病种（8 个编码，ACS 无单一码）；仅检索/追溯，不用于临床编码/计费；M1-03 新病种未填 ICD-10 |
-| 图谱导出 | Neo4j CSV/Cypher：135 节点、188 关系、13 类节点、15 个谓词；`queries/` 10 个只读用例；离线与 JSONL 参考结果一致，未在真实 Neo4j 实例执行 |
-| 规模 | 135 实体、188 事实（M0 80/116 + M1 ESI 18/17 + M1-03 37/59，M1-05 round 1 修正 -4） |
+| 图谱导出 | Neo4j CSV/Cypher：135 节点、177 关系、13 类节点、14 个谓词、27 个 CSV；`queries/` 10 个只读用例；离线与 JSONL 参考结果一致，未在真实 Neo4j 实例执行 |
+| 规模 | 135 实体、177 事实（M0 80/116 + M1 ESI 18/17 + M1-03 37/59，M1-05 两轮修正 -4 -11；167 explicit + 10 inferred） |
 
 ## 3. 来源与定位
 
@@ -75,22 +75,22 @@ python scripts/export_neo4j.py --out neo4j
 python scripts/verify_neo4j_queries.py
 ```
 
-- 生成 13 类实体、15 个谓词的 28 个 CSV，以及 `neo4j/setup.cypher`、`neo4j/import.cypher`；不依赖 APOC。
+- 生成 13 类实体、14 个谓词的 27 个 CSV，以及 `neo4j/setup.cypher`、`neo4j/import.cypher`；不依赖 APOC。
 - `queries/` 提供 10 个只读用例，覆盖主诉鉴别、高危病种、红旗、检查、治疗、分诊、ICD-10、病种证据与来源覆盖。
 - `verify_neo4j_queries.py` 在**不连接 Neo4j** 的情况下，用 Python 参考实现核对 `queries/expected.json`；本机无 Neo4j，未做真实实例导入。
 - 详细说明见 [`queries/README.md`](queries/README.md) 与 [`neo4j/README.md`](neo4j/README.md)。
 
-## 4.2 M1-05 双人评审包（等待人类评审）
+## 4.2 M1-05 round 3 内部评审（已完成）
 
 ```bash
 python scripts/m1_05_sample.py
-# 两名独立人类填写 review_a.csv / review_b.csv 后：
+# 两名独立评审者（人类，或用户指定的智能体评审团队）填写 review_a.csv / review_b.csv 后：
 python scripts/m1_05_evaluate.py --a evaluation/m1-05/review_a.csv --b evaluation/m1-05/review_b.csv --json
 ```
 
-- 20 条事实按 predicate 分层，固定 seed `20261120`；`sample.json`/`review_packet.md` 不含 `fact_id` 或置信度。
-- 评审材料与说明见 [`../evaluation/m1-05/README.md`](../evaluation/m1-05/README.md)；在两名独立人类完成前没有正确率/Kappa 结论，M1-05 不得标记为通过。
-- 评估器拒绝两份完全相同的评分文件；gate 未过应修数据，不得改指标或伪造评审。
+- 当前 round 3 从 177 条事实中抽 20 条，按 14 个 predicate 分层，固定 seed `20261120`；`sample.json`/`review_packet.md` 不含 `fact_id` 或置信度，展示 `assertion_type` 与 `inferred` rationale。
+- round 3 由用户指定的两名独立智能体评审者完成，模式记录为 `agent-team`：A 18/2/0（strict 90%、lenient 95%）、B 19/1/0（95%、97.5%）；κ 0.6429，unanimous correct 18/20，gate 通过。报告与限制见 [`../evaluation/m1-05/README.md`](../evaluation/m1-05/README.md)。
+- 这是**内部 AI 质量评审，不是人类盲评或临床验证**；round 1/2 未通过并归档，旧分数不得套用。评估器拒绝两份完全相同的评分文件；gate 未过应修数据，不得改指标或伪造评审。
 
 ## 5. 示例输出（节选）
 
@@ -121,10 +121,10 @@ python scripts/m1_05_evaluate.py --a evaluation/m1-05/review_a.csv --b evaluatio
 
 - `python -m edkg validate --strict`：0 错误 0 警告；
 - `python -m unittest discover -s tests -v`：61 项通过；
-- `python scripts/audit_quotes.py`：事实 188/188 + ICD-10 9/9 引文命中（2026-11-23）；
+- `python scripts/audit_quotes.py --cafile data/raw/cacert.pem`：事实 177/177 + ICD-10 9/9 引文命中（2026-12-16；临时公共 CA bundle，不提交）；
 - `python scripts/verify_sources.py`：7/7 开放来源 HTTP 200；
 - `python scripts/verify_neo4j_queries.py`：10 个 Cypher 用例与 JSONL 参考结果一致（离线，未执行 Neo4j）；
-- M1-05：round 1 已运行但 gate 未通过（A 65%、B 85%、κ -0.0127），评审者身份未记录，只作内部历史；已修正 4 条事实并重抽 round 2 样本；**双人人类评审未完成，无质量通过结论**；
+- M1-05：round 1/2 gate 未通过并归档；两轮修正后 round 3 智能体团队内部评审 gate 通过（A 90%/B 95%、κ 0.6429、unanimous correct 18/20）；**内部 AI 质量评审，不是临床验证**；
 - 事实引用 6 个 `verified` 来源；WHO ICD-10 仅用于编码映射；0 重复三元组；provenance 100%。
 
 ## 7. 已知限制
@@ -136,11 +136,11 @@ python scripts/m1_05_evaluate.py --a evaluation/m1-05/review_a.csv --b evaluatio
 - **会诊较薄**：只写胸痛中心参与科室与转诊条件，未写病种级专科会诊。
 - **低危病种结构化不足**：胸痛的稳定性冠心病/胃食管反流病/肋软骨炎/神经官能症目前只有“主诉可能提示”一条事实；新主诉的低危病种也只作了最小挂接。
 - **流程层未实例化**：Visit/CareEvent 只有 Schema，没有患者事件。
-- **规模小**：135/188，不是“大规模”；规模目标见 `docs/PLAN.md`。
+- **规模小**：135/177，不是“大规模”；规模目标见 `docs/PLAN.md`。
 - **新主诉分诊未扩展**：M1-03 未新增中国四级/ESI 的病种级分诊指标，非胸痛主诉的分诊输出只保留通用算法指标。
 - **Neo4j 未实测**：本机无 Neo4j/`cypher-shell`，Docker daemon 未启动，`dist.neo4j.org` 返回 403；M1-04 仅完成确定性导出、10 个查询用例的静态检查与 JSONL 参考结果比对，**未在真实 Neo4j 实例执行导入/查询**，也没有性能数据。
-- **M1-05 未完成**：round 1 的 20 条评审 gate 未通过且评审者身份/独立性未记录；已修正 4 条引文不支持的关系/处置事实，事实数 192→188，round 2 样本已重抽，但尚无两名独立人类评审；**没有质量通过结论**，不得声称质量验收通过；受 B-01 阻塞。
+- **M1-05 已通过内部 AI 质量评审，但未作临床验证**：round 3 由两名独立智能体评审者完成（`agent-team`），A 90%/B 95%、κ 0.6429、unanimous correct 18/20；样本仅 20/177，且是覆盖导向分层样本，不能外推为全图准确率；残余 M105-08 与 M105-20 两条 partial 留作维护项。
 
 ## 8. 下一步
 
-见 `TODO.md` 的 M1：先完成 M1-05 双人独立人类评审（B-01），再考虑病种级专科会诊；不得用 AI 自查替代评审。
+见 `TODO.md` 的 M1：M1-05 内部质量评审已完成；继续推进病种级专科会诊（M1-06）与低危病种结构化（M1-07）；上线前仍需临床专家审核，内部 AI 评审不能替代临床验证。
