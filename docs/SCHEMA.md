@@ -81,7 +81,7 @@ ID 规则：`<prefix>.<slug>`，只允许小写字母、数字、下划线、点
 
 - `quote` 必须是原文连续片段；硬上限 300 字。
 - `confidence` 是抽取置信度，不是临床概率。
-- `assertion_type`：当前阶段只允许 `explicit`；`inferred` 需 `rationale`；`design` 不进入临床事实。
+- `assertion_type`：`explicit`（有直接引文）；`inferred` 必须写 `rationale`；`design` 仅用于本体设计，不进入临床事实。当前种子为 167 explicit + 10 inferred；v0.3 的证据分层见 PLAN §4。
 - `review_status`：`ai-draft` / `needs-review` / `human-reviewed` / `clinician-approved` / `deprecated`。
 
 ## 5. 约束
@@ -94,7 +94,7 @@ ID 规则：`<prefix>.<slug>`，只允许小写字母、数字、下划线、点
 - ICD-10 entry 必须引用 `src.who.icd10.2019`，`concept_url` 必须为 `https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=<code>`，`quote` 为官方页面短引文；`no_single_code` 的 condition 不得填 `Condition.icd10`。
 - 允许孤立实体（为后续扩展保留），但新增时应尽量挂接关系。
 
-## 6. 当前覆盖（M1 进行中）
+## 6. 当前覆盖（M0/M1 可审计种子）
 
 - **135 实体、177 事实**；7 份已核验来源：6 份进入事实（2 份中文共识 + AHRQ ESI v4 + 3 份 MSD），WHO ICD-10 仅用于编码映射。
 - M0 基线：80 实体、116 事实；中国四级分诊 + 胸痛高危/中低危 + 胸痛中心。
