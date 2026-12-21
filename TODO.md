@@ -2,7 +2,7 @@
 
 > 状态：`[ ]` 未开始｜`[~]` 进行中｜`[x]` 完成｜`[!]` 阻塞
 > 规则见 [`Agent.md`](Agent.md)；方案见 [`docs/PLAN.md`](docs/PLAN.md)；历史见 [`DEVLOG.md`](DEVLOG.md)。
-> **当前基线（2026-12-20）**：135 实体 / 177 事实；61 项测试；7 个 verified 文本来源；全部 ED 文本事实 `ai-draft`。M1-05 round 3 为内部智能体团队评审，非临床验证。
+> **当前基线（2026-12-21）**：135 实体 / 177 事实；68 项测试；7 个 verified 文本来源；全部 ED 文本事实 `ai-draft`。M1-05 round 3 为内部智能体团队评审，非临床验证。M2-01 数据集许可审计已完成，PrimeKG 结论为 hold。
 > **路线目标（PLAN v0.3）**：M4 达到 **≥100,000 实体 / ≥500,000 唯一关系**（按 PLAN §1.2 去重口径）；M2 起接入许可已核验的开放结构化骨架（首个候选 PrimeKG），同时建设 ED 文本证据层、ED bridge 与流程知识层。计划数字不是当前成果；不得用未核验来源、重复边或 design 关系凑数。
 
 ## M0：胸痛最小可行版本（已完成，历史）
@@ -13,7 +13,7 @@
 - [x] **M0-04** 中国四级分诊（级别/颜色/响应时限/分区/关键指标）— 不与 ESI 映射。
 - [x] **M0-05** 零依赖工具链（validate/stats/query/CLI）。
 - [x] **M0-06** 引文审计与来源核验脚本 — M0 时点 116/116 引文、3/3 开放来源 HTTP 200。
-- [x] **M0-07** 单元测试（M0 时点 30 项；当前 61 项）。
+- [x] **M0-07** 单元测试（M0 时点 30 项；当前 68 项）。
 - [x] **M0-08** 文档：Agent/PLAN/SCHEMA/MVP/README/DEVLOG/NOTICE/LICENSE。
 - [x] **M0-09** 原报告与图复制到 `docs/research/`，加引用警示。
 - [x] **M0-10** 提交到远端仓库并验证 — 历史 main `d39f783e72e6d88ae584676ea505576a344a84c9`；CI run `40813253228` success。
@@ -36,11 +36,13 @@
 
 > M2 出口目标：去重后 **≥30,000 实体 / ≥120,000 唯一关系**；至少一个许可已核验的开放骨架完成确定性导入；ED 桥接与流程种子有可审计报告；所有硬门通过。任务按 M2-01 → M2-07 顺序推进；未完成 M2-01/M2-02 前不向主数据导入骨架。
 
-- [ ] **M2-01** 大规模数据集许可、版本与来源审计
+- [x] **M2-01** 大规模数据集许可、版本与来源审计（2026-12-21 完成）
   - 创建 `data/registry/datasets.json`；登记 PrimeKG v2.0（DOI 10.7910/DVN/IXA7BM）版本/许可/文件 MD5/SHA256/记录数/上游来源。
   - 核实并留痕：Dataverse 元数据 CC0 1.0 与旧报告/`sources.json`“CC-BY-NC-4.0 未核验”说法的冲突；审查其上游来源/文件的限制。
   - 评估 UMLS（仅本地对齐候选）、CMeKG、DDXPlus、TriageAgent；未核验前保持 candidate；原始大文件不入 Git。
   - 验收：许可证据可回查；PrimeKG 状态是否可进入导入有明确结论与理由；`sources.json`/docs 的记录一致；无许可不清的数据进入构建。
+  - 结果：`datasets.json` v0.1.0 共 5 个数据集，全部 `candidate`、`used_in=[]`；PrimeKG 为 **import decision `hold`、`can_enter_build=false`**——Dataverse latestVersion 2（minor 1）有 11 个文件、20 个上游数据集，数据集级许可为 CC0 1.0，但 DrugBank/UMLS/Mayo Clinic/CTD/DisGeNET/SIDER 等上游限制未清，且无逐边上游许可映射。`sources.json` 已更正旧 CC-BY-NC-4.0 说法并记录 2026-12-21 核验；UMLS 为 local_alignment_only，CMeKG/DDXPlus/TriageAgent 继续 hold。
+  - 校验和：11 个文件的 Dataverse MD5、大小与 ID 已登记；仅已下载的 README 计算 SHA256，其余 SHA256 为 `null`（未下载/未计算，不伪造），由 M2-03 下载器补算；大文件不进 Git。新增 `tests/test_datasets.py` 7 项测试覆盖上述约束。
 - [ ] **M2-02** Schema v0.3 设计与测试（证据分层是入口）
   - 定义 T1 `text_span`、T2 `structured_record`、T3 `inferred`、`design`；每类的 provenance、断言类型与审计规则；不再要求 T2 伪造 quote。
   - 扩展/映射骨架实体与关系（`Drug`/`Anatomy`/`Exposure`/`BiologicalEntity`；`HAS_INDICATION`/`CONTRAINDICATED_IN`/`HAS_SIDE_EFFECT`/`HAS_PHENOTYPE` 等），保留 ED 层与命名空间。
@@ -88,7 +90,7 @@
 
 - [!] **B-01 临床专家审核**：上线/临床声明前仍需急诊、心内科及临床编码员独立审核；M1-05 的智能体团队内部评审已完成但不等于临床验证；所有事实保持 `ai-draft`。
 - [!] **B-02 MIMIC-IV-ED**：CITI 培训 + PhysioNet DUA；未完成前不使用、不提交任何记录级数据，不进入公开图。
-- [!] **B-03 第三方许可证与版本**：DDXPlus、TriageAgent、CMeKG 未核验前保持 `candidate`；PrimeKG 数据集级 CC0 元数据已查，但其上游来源限制及与旧记录冲突须由 M2-01 正式审计；UMLS 仅本地候选。未核验不导入。
+- [!] **B-03 第三方许可证与版本**：M2-01 已完成 PrimeKG 审计，结论为 `hold`/不进入构建：数据集级 CC0 已核实，但 20 个上游中含 DrugBank/UMLS/Mayo Clinic/CTD/DisGeNET/SIDER 等受限/非商业来源，逐边上游许可映射缺失；须先解决上游权利或明确合法开放子集后再复审。DDXPlus、TriageAgent、CMeKG 继续 `candidate`/未核验；UMLS 仅本地对齐候选。未核验不导入。
 - [x] **B-04 WHO ICD 编码**：9 条逐病种核验（8 个编码 + ACS 无单一码）；不做全量/批量导出；映射待临床编码员复核。
 - [x] **B-05 历史 GitHub git 传输问题**：已有自定义传输记录（见 DEVLOG）；新环境优先常规 git，不改变数据/许可门。
 

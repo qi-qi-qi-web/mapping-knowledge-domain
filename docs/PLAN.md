@@ -1,6 +1,6 @@
 # ED-ConsultKG 构建方案
 
-> 版本：v0.3（规模化路线）｜更新：2026-12-20｜状态：M1 可审计种子完成；M2 基座待启动
+> 版本：v0.3.1（规模化路线；补充 M2-01 许可审计）｜更新：2026-12-21｜状态：M1 可审计种子完成；M2-01 完成（PrimeKG 结论为 hold）；M2-02 待启动
 > 行为准则：[`Agent.md`](../Agent.md)｜待办：[`TODO.md`](../TODO.md)｜变更：[`DEVLOG.md`](../DEVLOG.md)｜M0/M1 历史见本页 §6
 > 本文是**目标与待实施路线**；当前成果仍是 135 实体 / 177 事实，不得把计划数写成已有成果。
 
@@ -56,8 +56,8 @@
 
 | 阶段 | 实体 | 关系 | 说明 |
 |---|---:|---:|---|
-| 当前 M1 种子（已完成） | 135 | 177 | 文本证据事实；61 项测试；全部 `ai-draft` |
-| M2 规模化基座（待启动） | ≥30,000 | ≥120,000 | 至少接入一个许可核验通过的开放骨架并完成证据/去重门 |
+| 当前 M1 种子（已完成） | 135 | 177 | 文本证据事实；68 项测试；全部 `ai-draft` |
+| M2 规模化基座（进行中；M2-01 完成，M2-02 待启动） | ≥30,000 | ≥120,000 | 至少接入一个许可核验通过的开放骨架并完成证据/去重门（PrimeKG 当前 hold） |
 | M3 ED 桥接与流程 | ≥60,000 | ≥300,000 | 骨架扩大 + 中文/ED 桥接 + 流程知识层形成 |
 | **M4 最终发布** | **≥100,000** | **≥500,000** | 数字门槛 + 分层质量门 + 许可/可复现发布 |
 
@@ -182,13 +182,13 @@ v0.2 支撑 M0/M1 的 13 类实体/15 个已定义谓词（当前数据使用 14
 | `src.physionet.mimic_iv_ed.2.2` | MIMIC-IV-ED v2.2 | access_controlled | CITI + DUA；仅未来评测，不进公开图谱 |
 | `src.github.ddxplus` | DDXPlus | candidate | 许可证/版本待核验；未来鉴别评测 |
 | `src.github.triageagent` | TriageAgent | candidate | 许可证/版本待核验；未来分诊评测 |
-| `src.harvard.primekg` | PrimeKG | candidate（仓库登记） | 首个骨架候选；见 §5.3，M2-01 更新登记后再导入 |
+| `src.harvard.primekg` | PrimeKG | candidate（import decision: hold） | 首个骨架候选；数据集级 CC0 元数据已核实，但上游限制未清，M2-01 结论 hold；见 §5.5 与 `data/registry/datasets.json`，当前不导入 |
 
-### 5.3 规模化来源调研记录（2026-12-20）
+### 5.3 规模化来源调研记录（2026-12-20 初查；2026-12-21 M2-01 核验修订）
 
 | 资源 | 已核实事实/限制 | 在规模化路线中的角色 | 决策 |
 |---|---|---|---|
-| **PrimeKG v2.0**（Harvard Dataverse，DOI 10.7910/DVN/IXA7BM；论文 Scientific Data 2023） | Dataverse API 返回最新版本 2.0、20 个文件条目、17,080 diseases、4,050,249 relationships；论文报告 **129,375 nodes / 4,050,249 relationships、10 类节点**；Dataverse 数据集级许可元数据为 **CC0 1.0**。仓库 `sources.json` 仍保留“报告声称的 CC-BY-NC-4.0，未核验”，两者冲突必须在 M2-01 留痕修正。 | 首个开放生物医学骨架；提供远大于 500K/100K 的节点-关系基数，但含基因/蛋白/通路且面向精准医学，不是急诊图谱。 | **候选 M2-01 优先核验/接入；不直接把“导入 PrimeKG”当 ED 研究完成。** |
+| **PrimeKG v2.0**（Harvard Dataverse，DOI 10.7910/DVN/IXA7BM；论文 Scientific Data 2023） | Dataverse API latestVersion 为 2（minor 1）、**11 个文件条目**、**20 个上游数据集**；README/论文报告 17,080 diseases、4,050,249 relationships、129,375 nodes、10 类节点。Dataverse 数据集级许可元数据为 **CC0 1.0**；旧“CC-BY-NC-4.0”说法无当前元数据支持，已修正。11 个文件中仅下载并计算 README 的 SHA256，其余文件的 MD5 已登记、SHA256 为未计算（不伪造）；上游含 DrugBank/UMLS/Mayo Clinic/CTD/DisGeNET/SIDER 等限制，缺少逐边上游许可映射。 | 首个生物医学骨架候选；提供远大于 500K/100K 的基数，但含基因/蛋白/通路且面向精准医学，不是急诊图谱。 | **M2-01 结论：hold，不进入构建；`sources.json` 与 `datasets.json` 均为 candidate。** 先解决上游权利/许可映射，再谈导入；不把“导入 PrimeKG”当 ED 研究完成。 |
 | **UMLS Metathesaurus**（NLM） | NLM 许可；禁止分发 UMLS 或其子集（除协议允许的计算机应用集成等有限情形）；某些源词表还有额外类别限制；需注册。 | 仅作本地概念对齐/术语规范化/评测的候选；不把原文或整表复制进公开仓库/发布图。 | 候选；先核验许可与发布边界；不得默认纳入公开产物。 |
 | **WHO ICD-10/ICD-11** | 现有 `src.who.icd10.2019` 仅 9 条逐条核验；WHO 条款限制批量复制。 | 分类/编码桥接标识，不是 100K 实体来源；ICD-11/中文标签需要另立核验。 | 保留现有用途；未核验前不批量导入。 |
 | **CMeKG** | 报告曾列为中文临床图谱候选；本次网络抓取官方站点/GitHub 原始文件失败，许可证、版本和数据的可再分发状态未核实；不能把报告数字当已核实数据。 | 可能的中文临床术语补充候选。 | 保持 candidate；未核验前不导入、不计数。 |
@@ -203,6 +203,15 @@ v0.2 支撑 M0/M1 的 13 类实体/15 个已定义谓词（当前数据使用 14
 - PrimeKG Dataverse 的 **数据集级 CC0** 结论不自动替代其上游来源/文件的逐源审查；M2-01 必须记录上游成分、是否可再分发、是否只能本地映射。
 - UMLS/SNOMED/其他受限词表默认只用于内部对齐或评测；未经许可审查不得进入公开图或发布包。
 - 发布物中带第三方内容的许可/NOTICE 单独列出；对外发布前从干净 checkout 重建并核对校验和。
+
+### 5.5 M2-01 数据集许可、版本与来源审计结果（2026-12-21）
+
+- 新建机器可读登记 [`data/registry/datasets.json`](../data/registry/datasets.json)（v0.1.0）：5 个数据集记录全部为 `candidate`，`used_in=[]`；与 [`data/registry/sources.json`](../data/registry/sources.json) 中 PrimeKG 记录一致，旧“CC-BY-NC-4.0 未核验”已更正。
+- **PrimeKG**：Dataverse 元数据（2026-12-21 HTTP 200，缓存 12,458 bytes，SHA256 `65b781b5...7f857f7b`）确认版本 2（versionNumber 2 / minor 1，RELEASED）、CC0-1.0、**11 个文件**（不是 20 个文件；20 是 README/论文所列的上游数据集数）、文件列表及 MD5；`README.txt` 3,137 bytes，SHA256 `974bf811...46b927`。论文/README 的 129,375 nodes / 4,050,249 relationships 仍为文献报告，未从大文件复算；7 个大型数据文件未下载，其 SHA256 为 `null`，由 M2-03 下载器补算/校验。
+- 许可证据入口：Dataverse 元数据 API（[链接](https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/IXA7BM)）、[DrugBank Terms](https://trust.drugbank.com/drugbank-trust-center/terms-of-use)（非商业/不转载）、[UMLS License](https://www.nlm.nih.gov/research/umls/knowledge_sources/metathesaurus/release/license_agreement.html)（限制分发）、[DisGeNET plans](https://disgenet.com/plans)、[DrugCentral privacy](https://drugcentral.org/privacy)（CC BY-SA 4.0）；CTD/Mayo/其他上游的证据状态、URL 与未复核标记逐项在 `datasets.json` 的 `upstream_components`。
+- **PrimeKG 导入决策：`hold`，`can_enter_build=false`**。数据集级 CC0 不自动清除 DrugBank、UMLS、Mayo Clinic、CTD、DisGeNET、SIDER 等上游限制，且未找到逐边上游许可映射；必须完成逐文件/逐边上游权利审计，或设计并记录仅使用已核验开放子集的合法方案，重新审计后才能改变状态。当前没有任何 PrimeKG 节点/关系进入 seed、发布图或事实。
+- **其他候选**：UMLS 仅在本地对齐候选（`local_alignment_only`）；CMeKG 官方站点/GitHub 原始文件抓取失败、版本/许可未核实（hold）；DDXPlus/TriageAgent 直接访问超时，沿旧记录保持未核验候选（hold，评测用途）；MIMIC-IV-ED 仍为 `access_controlled`，不在公开图。不得把研究线索（如某些上游的开放许可搜索摘要）当作已核实许可。
+- 验收对应测试：[`tests/test_datasets.py`](../tests/test_datasets.py) 检查版本/许可/11 文件/20 上游/校验和“已观察或明确未知”/hold 决策/来源记录一致性。
 
 ## 6. M0/M1 可审计种子：历史基线
 
@@ -321,7 +330,7 @@ python -m edkg query --complaint 胸痛 --scale esi_v4_2005
 | 当前结果 | 135 节点 / 177 关系（M1-05 修正后）；用例行数 9/11/5/1/6/11/12/8/19/6 |
 | 离线校验 | `python scripts/verify_neo4j_queries.py` 通过：10 个用例与 JSONL 参考实现一致 |
 | 环境限制 | 本机无 Neo4j/`cypher-shell`，Docker daemon 未启动，`dist.neo4j.org` 403；**未在真实 Neo4j 实例执行导入** |
-| 质量门 | M1-04 时点 57 项测试（当前 61 项）；当前 validate 0/0；事实 177/177 + ICD 9/9 引文命中；7/7 来源 HTTP 200 |
+| 质量门 | M1-04 时点 57 项测试（当前 68 项）；当前 validate 0/0；事实 177/177 + ICD 9/9 引文命中；7/7 来源 HTTP 200 |
 | 边界 | 导出是单向投影，不反向修改 JSONL；未做 Neo4j 性能/生产验证；全部 `ai-draft` |
 
 实现文件：`edkg/neo4j.py`、`edkg/neo4j_cases.py`、`scripts/export_neo4j.py`、`scripts/verify_neo4j_queries.py`、`queries/README.md`、`neo4j/README.md`。
@@ -333,7 +342,7 @@ python -m edkg query --complaint 胸痛 --scale esi_v4_2005
 | 抽样 | round 3 从 177 条事实中抽 20 条；固定 seed `20261120`；按 predicate 分层（每层 1 条，覆盖 14 个谓词），再从最大层补足至 20 条；最终 shuffle |
 | 样本边界 | 覆盖导向，不是按事实总体患病率加权；结论仅对这 20 条负责，不能外推为全图准确率 |
 | 评审材料 | `evaluation/m1-05/sample.json`、`sample_manifest.json`（仅审计，评审时隐藏）、`review_packet.md`（含 `assertion_type` 与 `inferred` 的 rationale）、`review_template.csv`、`review_a.csv`、`review_b.csv`、`report.json`；`round-1/`、`round-2/`、`round-3/` 保存历史与当前归档 |
-| 工具 | `edkg/quality.py`；`scripts/m1_05_sample.py`；`scripts/m1_05_evaluate.py`；4 项新测试，总 61 项 |
+| 工具 | `edkg/quality.py`；`scripts/m1_05_sample.py`；`scripts/m1_05_evaluate.py`；M1-05 完成时 61 项，当前 68 项（M2-01 新增 7 项数据集审计测试） |
 | 指标 | 每位评审 strict/lenient 正确率；observed agreement、Cohen's kappa；A↔B 双向逐类 P/R/F1 与 macro-F1（评审者间一致性，不是外部 gold standard） |
 | gate | 两位严格正确率均 ≥0.9，且 unanimous_correct_rate ≥0.9；未过则修数据，不改指标 |
 | 历史 | round 1：A 13/7/0（65%）、B 17/3/0（85%），κ -0.0127，gate 未通过；round 2：A 13/7/0（65%）、B 11/9/0（55%），κ 0.7938，unanimous correct 11/20，gate 未通过；旧评分均归档，不得套用到后续样本 |
@@ -365,7 +374,7 @@ python -m edkg query --complaint 胸痛 --scale esi_v4_2005
 - 状态：`candidate` → `license_verified` → `imported` → `retired`；只有完成许可审查的版本（`license_verified` 及其后的 `imported`）才能进入构建；`candidate` 不得进入构建，`retired` 不得新增导入；
 - 原始文件放 `data/raw/backbone/`（忽略提交），仓库只保留下载器、版本锁、校验和、许可证据和派生 manifest。
 
-**PrimeKG 入口门（M2-01）**：先核实并留痕数据集级 CC0 元数据与旧报告中 CC-BY-NC-4.0 说法的冲突，再核实其上游来源/文件的限制；在此之前 `src.harvard.primekg` 仍是 `candidate`。数据集级 CC0 不等于上游每一条关系都可无条件再分发，也不等于可直接作为 ED 临床知识使用。
+**PrimeKG 入口门（M2-01，2026-12-21 已完成）**：已核实并留痕数据集级 CC0 元数据、旧报告中 CC-BY-NC-4.0 说法的冲突以及上游限制；结论为 **hold**（`can_enter_build=false`），`src.harvard.primekg` 仍是 `candidate`，详见 §5.5 与 `data/registry/datasets.json`。在 hold 解除前不得进入构建；数据集级 CC0 不等于上游每一条关系都可无条件再分发，也不等于可直接作为 ED 临床知识使用。
 
 **其他候选**：UMLS 只作本地概念对齐/术语规范化候选，未经许可审查不进入公开图；CMeKG/DDXPlus/TriageAgent 许可证与版本未核验前保持 candidate；MIMIC-IV-ED 仅在 DUA 与伦理合规前提下单独用于评测，不进入公开图谱。
 
@@ -455,7 +464,7 @@ M2-02 负责起草、测试并冻结 v0.3；v0.2 的 135/177 种子与历史测�
 - 所有 T2 边：有 dataset/version/记录定位/文件校验和/许可快照；不能编造 `quote`。
 - 所有 T3 边：有 rationale 与 evidence_refs；所有 design 排除在临床关系计数之外。
 - 许可清单完整；候选/受限来源无发布边；原始大文件不在 Git；同一版本的输入哈希可重算。
-- 现有种子回归：61 项测试、177 事实的引文审计和历史 M1 结果不被新流水线破坏（新增 Schema 兼容测试）。
+- 现有种子回归：当前 68 项测试、177 事实的引文审计和历史 M1 结果不被新流水线破坏（新增 Schema 兼容测试）。
 
 ### 8.2 内容质量抽样（不能只沿用 20 条）
 
@@ -482,8 +491,8 @@ M2-02 负责起草、测试并冻结 v0.3；v0.2 的 135/177 种子与历史测�
 
 | 阶段 | 实体目标 | 关系目标 | 必交付与退出门 |
 |---|---:|---:|---|
-| **M1 种子（已完成，冻结）** | 135 | 177 | 文本证据可审计种子；61 项测试；round 3 内部 AI QA 通过；全部 `ai-draft`。不得改写为大规模已验证图谱 |
-| **M2 规模化基座（待启动）** | ≥30,000 | ≥120,000 | M2-01 许可审计；M2-02 v0.3 Schema；M2-03 PrimeKG 适配器/导入演示；M2-04 桥接种子；M2-05 构建/清单；M2-06 六阶段流程种子；M2-07 质量门；所有硬门通过 |
+| **M1 种子（已完成，冻结）** | 135 | 177 | 文本证据可审计种子；M1 完成时 61 项测试（当前 68 项）；round 3 内部 AI QA 通过；全部 `ai-draft`。不得改写为大规模已验证图谱 |
+| **M2 规模化基座（进行中；M2-01 完成）** | ≥30,000 | ≥120,000 | M2-01 许可审计（PrimeKG hold、不导入）；M2-02 v0.3 Schema；M2-03 PrimeKG 适配器/导入演示（须先解除 hold）；M2-04 桥接种子；M2-05 构建/清单；M2-06 六阶段流程种子；M2-07 质量门；所有硬门通过 |
 | **M3 ED 桥接与流程规模化** | ≥60,000 | ≥300,000 | ED bridge 覆盖≥30 优先病种（有状态）；ED 文本+流程层≥1,000 实体/5,000 关系；六阶段均有用引文支撑的流程知识；L2/L3 评测初版 |
 | **M4 最终发布** | **≥100,000** | **≥500,000** | 去重后达标；许可/来源/证据/质量硬门；ED 层最低存在性目标达标；可复现发布包、质量报告、论文/研究材料；仍标注非临床验证 |
 
@@ -505,7 +514,7 @@ data/
   registry/
     sources.json              # 现有：文本来源登记（当前 7 verified / 1 access / 3 candidate）
     icd10.json                # 现有：9 条逐病种 ICD-10 映射
-    datasets.json             # 计划 M2-01：结构化数据集/版本/许可/校验和
+    datasets.json             # 现有（M2-01）：结构化数据集/版本/许可/校验和/导入决策
   kg/                         # 现有：135 实体 / 177 事实（v0.2 种子）
   raw/backbone/               # 计划 M2：原始骨架缓存，忽略 Git
   build/                      # 计划 M2：规范化中间产物与 manifest
@@ -514,7 +523,7 @@ edkg/                         # 现有：loader/validate/query/stats/neo4j/quali
 scripts/                      # 现有审计/验证/导出/抽样脚本；M2 增加构建/桥接脚本
 queries/ neo4j/               # 现有 M1 用例与投影；由发布构建重新生成
 evaluation/                   # 现有 M1-05 评审档案；M2 增加规模化 QA 报告
-tests/                        # 现有 61 项；M2 增加 Schema/适配器/去重/许可测试
+tests/                        # 现有 68 项（含 test_datasets.py）；M2 增加 Schema/适配器/去重测试
 docs/research/                # 原始报告与图（带引用警示）
 ```
 
@@ -541,9 +550,9 @@ docs/research/                # 原始报告与图（带引用警示）
 
 ## 12. 执行顺序（优先队列）
 
-1. **M2-01 许可与数据审计**：核验 PrimeKG v2.0 许可/上游来源/文件校验和，创建 `datasets.json`；留痕旧 sources 冲突。无此门不碰原始数据。
+1. **M2-01 许可与数据审计（2026-12-21 完成）**：`datasets.json` 已创建；PrimeKG 数据集级 CC0、11 文件/20 上游；上游限制未清 → **hold**。无此门不碰原始数据。
 2. **M2-02 Schema v0.3 冻结**：证据分层、骨架类型/关系、流程类型、命名空间与迁移测试。
-3. **M2-03 骨架适配器 + 小切片导入**：验证 T2 provenance、记录定位、去重与报告；再扩大全量。
+3. **M2-03 骨架适配器 + 小切片导入**：验证 T2 provenance、记录定位、去重与报告；再扩大全量。**前置：先解除 PrimeKG 的 hold 或改用已完成许可核验的来源。**
 4. **M2-04 ED bridge 种子**：对 18 个种子 Condition 与关键检查/处置做候选桥接；不放宽匹配。
 5. **M2-05 构建流水线与发布清单**：输入哈希→规范化→校验→去重→清单；实现确定性构建。
 6. **M2-06 六阶段流程知识种子**：先补有引文的流程步骤，不造路径。
@@ -553,14 +562,14 @@ docs/research/                # 原始报告与图（带引用警示）
 
 ---
 
-## 13. 调研证据、决策与未决问题（2026-12-20）
+## 13. 调研证据、决策与未决问题（2026-12-20 初查；2026-12-21 M2-01 核验修订）
 
 ### 13.1 已核验的规划证据
 
-- **PrimeKG**：官方 Dataverse API `https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/IXA7BM` 元数据显示 latest version 2.0、license CC0 1.0、20 个文件条目、17,080 diseases、4,050,249 relationships；论文 `https://www.nature.com/articles/s41597-023-01960-3` 报告 129,375 nodes / 4,050,249 relationships、10 node types。文件校验和/大小已记录在调研记录，正式登记以 M2-01 为准。
+- **PrimeKG**：官方 Dataverse API `https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/IXA7BM` 元数据（2026-12-21 核验）显示 latest version 2（minor 1）、license CC0 1.0、**11 个文件条目**、20 个上游数据集、17,080 diseases、4,050,249 relationships；论文 `https://www.nature.com/articles/s41597-023-01960-3` 报告 129,375 nodes / 4,050,249 relationships、10 node types。文件校验和/大小/证据与 hold 决策已正式登记在 `data/registry/datasets.json`（M2-01）。
 - **UMLS**：NLM License Agreement `https://www.nlm.nih.gov/research/umls/knowledge_sources/metathesaurus/release/license_agreement.html` 禁止未经允许分发 UMLS 或其子集；部分源词表类别 1–4 还有额外限制。仅作本地候选，不进公开图。
 - **CMeKG**：官方站点 `https://cmekg.pcl.ac.cn/` 本次请求 DNS 失败，GitHub 原始文件连接超时；旧报告的 6.2 万实体/37.4 万关系及许可/可再分发状态未核实，保持 candidate，不进入任何计划数字。
-- **当前本地基线**：`python -m edkg stats` 实测 135 实体 / 177 事实 / 11 来源；7 个 verified 文本来源，88/177 条事实来自胸痛共识；61 项测试与 177 条引文审计通过（见 M1 基线）。旧 PLAN/SCHEMA 中“当前只允许 explicit”等陈旧表述由本次 v0.3 修订纠正。
+- **当前本地基线**：`python -m edkg stats` 实测 135 实体 / 177 事实 / 11 来源；7 个 verified 文本来源，88/177 条事实来自胸痛共识；当前 68 项测试与 177 条引文审计通过（见 M1 基线及 M2-01 测试）。旧 PLAN/SCHEMA 中“当前只允许 explicit”等陈旧表述由 v0.3 修订纠正。
 
 ### 13.2 尚未解决、必须由后续任务关闭的问题
 

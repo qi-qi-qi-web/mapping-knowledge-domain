@@ -2,7 +2,7 @@
 
 **急诊全流程会诊知识图谱**（Emergency Department full-process Consultation Knowledge Graph）。
 
-当前状态：**M1 可审计种子完成 / 4 个主诉（胸痛、呼吸困难、腹痛、发热）+ ESI v4 五级**；规模化路线进入 PLAN v0.3，M2 待启动。当前 135 实体、177 事实，全部 `ai-draft`，未经临床专家审核；只用于研究与智能体检索实验，**不得用于真实患者诊疗**。
+当前状态：**M1 可审计种子完成 / 4 个主诉（胸痛、呼吸困难、腹痛、发热）+ ESI v4 五级**；规模化路线按 PLAN v0.3.1 推进，**M2-01 数据集许可/版本审计已完成**（PrimeKG 结论为 `hold`，不进入构建），M2-02 Schema v0.3 待启动。当前 135 实体、177 事实，全部 `ai-draft`，未经临床专家审核；只用于研究与智能体检索实验，**不得用于真实患者诊疗**。
 
 ## 这是什么
 
@@ -63,6 +63,7 @@ docs/research/              原始研究报告 + 图（设计输入，非数据�
 schema/edkg.schema.json     Schema v0.2
 data/registry/sources.json  来源登记与核验记录
 data/registry/icd10.json    WHO ICD-10 逐病种编码映射（9 条）
+data/registry/datasets.json 大规模数据集许可/版本/校验和/导入决策（M2-01，5 个候选）
 data/kg/entities.jsonl      实体（135）
 data/kg/facts.jsonl         事实（177，带 provenance）
 edkg/                       校验/查询/统计 CLI
@@ -73,7 +74,7 @@ queries/                    10 个只读 Cypher 用例 + 固定参数/期望结�
 neo4j/                      生成的 import CSV、setup/import Cypher
 evaluation/m1-05/           round 3 评审样本/包/报告 + round 1/2 历史记录
 scripts/                    来源核验、引文审计、Neo4j 导出/校验、质量评估
-tests/                      61 项单元测试
+tests/                      68 项单元测试
 .github/workflows/ci.yml    离线 CI
 ```
 
@@ -92,7 +93,7 @@ tests/                      61 项单元测试
 | MSD 诊疗手册专业版：发热 | https://www.msdmanuals.cn/professional/infectious-diseases/biology-of-infectious-disease/fever | 发热病种、表现、检查、经验性治疗 |
 
 - 只保存**短引文 + 章节定位**，不转载全文/PDF（AHRQ 公有领域，但仍只存抽取事实）；MSD 页面为版权内容，仅保存支撑事实的短引文并注明来源，不转载全文；
-- `candidate` 来源（MIMIC-IV-ED、DDXPlus、TriageAgent、PrimeKG）只登记、**不进入事实**；WHO ICD-10 已核验，仅用于编码映射、不进入事实；
+- 非 `verified` 来源只登记、**不进入事实**：MIMIC-IV-ED 为 `access_controlled`，DDXPlus/TriageAgent/PrimeKG 为 `candidate`；WHO ICD-10 已核验，仅用于编码映射、不进入事实。M2-01 已建立 [`data/registry/datasets.json`](data/registry/datasets.json)：PrimeKG 数据集级元数据为 CC0 1.0（11 个文件 / 20 个上游数据集），但上游含受限/非商业来源，**导入决策 `hold`、不进入构建**；详见 [`docs/PLAN.md`](docs/PLAN.md) §5.5；
 - 报告中的 arXiv/数据集引用未逐条核验，不作为数据源；见 [`docs/research/README.md`](docs/research/README.md)；
 - 事实只能引用 `verified` 来源；`python scripts/audit_quotes.py` 逐条回查原文（当前：事实 177/177 + ICD-10 9/9 通过）。
 - **中国四级与 ESI 五级分别建模，不互映射**；查询默认分组展示，也可用 `--scale` 只看一套。
@@ -109,7 +110,8 @@ tests/                      61 项单元测试
 | 开放来源核验 | 7/7 HTTP 200 |
 | Neo4j/Cypher 导出 | 135 节点 / 177 关系 / 14 谓词；10 个用例离线校验通过（未在真实 Neo4j 实例执行） |
 | M1-05 质量评估包 | round 3 智能体团队内部评审 gate 通过：A 18/2/0（90%）、B 19/1/0（95%）、κ 0.6429、unanimous correct 18/20；**内部 AI 质量评审，不是临床验证** |
-| 单元测试 | 61 项通过 |
+| M2-01 数据集审计 | `datasets.json` 5 个候选全部 hold/local-only；PrimeKG 11 文件 / 20 上游；数据集级 CC0、上游限制未清，**不进入构建** |
+| 单元测试 | 68 项通过 |
 | CI（GitHub Actions） | [见 Actions](https://github.com/qi-qi-qi-web/mapping-knowledge-domain/actions) |
 | 临床审核 | **未做**（全部 ai-draft） |
 
@@ -119,7 +121,7 @@ tests/                      61 项单元测试
 ## 路线图
 
 - **M1（已完成，冻结为回归种子）**：ESI 五级（5 级 / 12 项指标 / 资源规则 / 年龄分层危险区阈值）、WHO ICD-10 9 个病种逐条映射（8 个编码，ACS 无单一码）、呼吸困难/腹痛/发热 3 个主诉、Neo4j/Cypher 导出 + 10 个查询用例（离线一致性校验，未在真实 Neo4j 实例执行）、M1-05 智能体团队内部评审（round 3 gate 通过，**不等于人类盲评或临床验证**）；M1-06/07 为种子层 backlog，上线前临床专家审核仍为独立阻塞；
-- **M2（待启动）**：先完成数据集许可/版本审计与 Schema v0.3（T1 文本引文/T2 结构化记录/T3 推断/design 分层），接入许可核验通过的开放骨架（首个候选 PrimeKG），完成确定性构建、ED 桥接种子与六阶段流程种子；出口目标 ≥30,000 实体 / ≥120,000 唯一关系；
+- **M2（进行中，M2-01 已完成、M2-02 待启动）**：M2-01 已审计 PrimeKG（数据集级 CC0，但 20 个上游中含受限/非商业来源，结论 `hold`，当前不导入）及 UMLS/CMeKG/DDXPlus/TriageAgent；下一步完成 Schema v0.3（T1 文本引文/T2 结构化记录/T3 推断/design 分层），再按许可结论推进骨架适配、确定性构建、ED 桥接种子与六阶段流程种子；出口目标 ≥30,000 实体 / ≥120,000 唯一关系；
 - **M3**：ED 桥接与流程规模化、L2/L3 评测，目标 ≥60,000 实体 / ≥300,000 唯一关系；**M4**：去重后 ≥100,000 实体 / ≥500,000 唯一关系 + 发布/论文材料，同时满足 ED 特有层与质量门；详见 docs/PLAN.md v0.3。
 
 详见 [`docs/PLAN.md`](docs/PLAN.md) 与 [`TODO.md`](TODO.md)。

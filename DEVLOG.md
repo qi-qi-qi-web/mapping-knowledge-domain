@@ -5,6 +5,49 @@
 
 ---
 
+## 2026-12-21 | M2-01：大规模数据集许可、版本与来源审计（PrimeKG 结论：hold）
+
+### 背景
+
+- 按用户“下一步”进入 TODO M2-01。基线：135 实体 / 177 事实、61 项测试、7 个 verified 文本来源；PLAN v0.3 规定先审计许可与版本，再决定是否导入骨架。
+- 此前 PLAN v0.3 的初查记录有两点需要修正：Dataverse 元数据的文件条目是 **11 个**（README 的 20 是上游数据集数，不是文件数）；`sources.json` 中 PrimeKG 的“CC-BY-NC-4.0（报告声称、未核验）”与当前 Dataverse 元数据的 **CC0 1.0** 冲突。
+
+### 完成
+
+- 新增 `data/registry/datasets.json` v0.1.0（2026-12-21 核验）：5 个记录（PrimeKG、UMLS、CMeKG、DDXPlus、TriageAgent）全部为 `candidate`、`used_in=[]`；含治理策略、版本/许可、11 个文件的 ID/大小/MD5/SHA256 状态、20 个上游成分的证据与导入决策。
+- 核实 PrimeKG Dataverse 元数据（API HTTP 200；缓存 `data/raw/backbone/primekg/dataset-metadata.json`）：`latestVersion` versionNumber 2 / minor 1 / RELEASED；datasetId 4887685、versionId 326818；许可元数据 `CC0 1.0`（SPDX `CC0-1.0`）；**11 个文件**；README 与论文报告 129,375 nodes / 4,050,249 relationships / 17,080 diseases（文献报告，未从大文件复算）。README `README.txt` 已下载（3,137 bytes，SHA256 `974bf811...46b927`）；其余大文件未下载，SHA256 记 `null`（未计算，不伪造），MD5 均来自 Dataverse 元数据。
+- 修正 `data/registry/sources.json` 的 PrimeKG 记录：year 2022；license 改为“CC0 1.0（Dataverse 数据集元数据；上游限制未清）”；redistribution 改为“not_cleared”；`verification` 更新为 2026-12-21 / `dataverse_api+official_terms` / HTTP 200 / 12,458 bytes；仍为 `candidate`、`used_in=[]`。
+- 评估其他候选：UMLS → `local_alignment_only`（NLM 协议限制分发 UMLS 或其子集，禁止进入公开产物）；CMeKG → hold（官方站点/GitHub 抓取失败，许可/版本未知）；DDXPlus、TriageAgent → hold（直接访问超时，沿旧记录保持未核验，仅评测候选）。MIMIC-IV-ED 仍 `access_controlled`。
+- 同步更新 `docs/PLAN.md` v0.3.1（§5.2、§5.3 修正、§5.5 审计结果）、`README.md`、`Agent.md` v0.2.1、`TODO.md`（M2-01 勾选、B-03 更新）。
+- 新增 `tests/test_datasets.py`（7 项）：数据集清单/唯一性、PrimeKG 版本与计数、MD5/SHA256 的“已观察或明确未知”、hold 决策与阻断上游、上游证据状态、其他候选保持 hold、sources.json 与 registry 一致。
+
+### 决策
+
+| 编号 | 决策 | 理由 |
+|---|---|---|
+| D-058 | PrimeKG 数据集级许可以 Dataverse 最新元数据为准，记录为 **CC0 1.0**；旧 CC-BY-NC-4.0 说法无依据，不保留为事实 | 元数据 API 可直接核验；旧记录只是报告声称。数据集级许可不等于上游逐成分许可。 |
+| D-059 | **PrimeKG `import_decision=hold`、`can_enter_build=false`**，保持 candidate，不进入构建 | 20 个上游中含 DrugBank、UMLS、Mayo Clinic、CTD、DisGeNET、SIDER 等受限/非商业来源；未找到逐边上游许可映射，不能因 CSV 行无来源标注就视为已清除。 |
+| D-060 | 未下载文件的 SHA256 记 `null`，只记录实际观察的 MD5/README SHA256 | “未核验”不得写成已通过；M2-03 下载器必须验证 MD5 并计算 SHA256。 |
+| D-061 | 许可证据分级：官方页面 HTTP 200 / 搜索摘要线索 / 未获取均明确标记；UMLS 仅本地对齐，CMeKG 等未核验候选不导入 | 后续导入决策必须能回查证据，不能把搜索线索当全文已读。 |
+
+### 验证
+
+- `python -m edkg validate --strict`：135 实体 / 177 事实 / 9 条 ICD-10 映射，0 错误 / 0 警告，PASS（本轮未改图数据）。
+- `python -m unittest discover -s tests -v`：**68 项通过**（新增 7 项；原先 61 项）。
+- `data/registry/datasets.json` 解析与交叉检查通过；大文件下载缓存位于 `data/raw/backbone/`（gitignored），未提交；未执行骨架导入或事实导入。
+
+### 提交
+
+- 基线（PLAN v0.3）：`23802a3a70a56376a1f3cd54f94e7827969c8721`。本次提交仅包含 registry/测试/文档；不包含 `data/raw`、`artifacts` 或下载的大文件；不 force。远端校验结果以推送后 main 历史为准。
+
+### 遗留/阻塞
+
+- PrimeKG 的 hold 未解除：需取得逐文件/逐边上游许可映射或设计合法开放子集；上游（CTD/Mayo/HPO/SIDER 等）部分仅搜索摘要，不能当已核实全文；M2-03 不得启动骨架导入。
+- M2-02 Schema v0.3（证据分层 T1/T2/T3/design、大数据类型与迁移测试）为下一项；100K/500K 仍只是去重后的规划目标，不是已有成果。
+- 全部 ED 事实仍 `ai-draft`，内部智能体评审不等于临床验证。
+
+---
+
 ## 2026-12-20 | PLAN v0.3：方向复盘、双轨建图与规模化 TODO
 
 ### 背景

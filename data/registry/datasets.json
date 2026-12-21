@@ -1,0 +1,592 @@
+{
+  "version": "0.1.0",
+  "checked_at": "2026-12-21",
+  "policy": {
+    "status_values": [
+      "candidate",
+      "license_verified",
+      "imported",
+      "retired"
+    ],
+    "candidate_rule": "candidate datasets are metadata-audited only; they must not be loaded into published facts or backbone.",
+    "import_gate": "A dataset may enter the build only after dataset-level and upstream license review is complete, redistribution is cleared for the planned use, and no unresolved hold remains.",
+    "raw_cache": "Large source files stay under data/raw/backbone/ and are never committed.",
+    "checksum_rule": "Record checksums only when observed. null means not computed, not verified."
+  },
+  "datasets": [
+    {
+      "id": "ds.harvard.primekg",
+      "source_id": "src.harvard.primekg",
+      "title": "PrimeKG",
+      "aliases": [
+        "PrimeKG v2.0",
+        "Precision Medicine Knowledge Graph"
+      ],
+      "category": "biomedical_backbone",
+      "status": "candidate",
+      "used_in": [],
+      "version": {
+        "label": "2.0",
+        "dataverse_version_number": 2,
+        "dataverse_version_minor_number": 1,
+        "dataverse_version_state": "RELEASED",
+        "dataverse_dataset_id": 4887685,
+        "dataverse_latest_version_id": 326818,
+        "publication_date": "2022-04-25",
+        "release_time": "2022-05-02T18:39:28Z"
+      },
+      "doi": "10.7910/DVN/IXA7BM",
+      "doi_url": "https://doi.org/10.7910/DVN/IXA7BM",
+      "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IXA7BM",
+      "metadata_url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/IXA7BM",
+      "publisher": "Harvard Dataverse",
+      "language": "en",
+      "citation": {
+        "dataset": "PrimeKG, Harvard Dataverse, DOI 10.7910/DVN/IXA7BM",
+        "paper_title": "Building a knowledge graph to enable precision medicine",
+        "journal": "Scientific Data",
+        "year": 2023,
+        "paper_doi": "10.1038/s41597-023-01960-3",
+        "paper_url": "https://www.nature.com/articles/s41597-023-01960-3",
+        "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9893183/"
+      },
+      "license_metadata": {
+        "name": "CC0 1.0",
+        "spdx": "CC0-1.0",
+        "uri": "http://creativecommons.org/publicdomain/zero/1.0",
+        "scheme": "SPDX",
+        "source": "Dataverse latestVersion.license, version 2.1 metadata snapshot",
+        "checked_at": "2026-12-21"
+      },
+      "license_assessment": {
+        "dataset_level": "CC0 1.0 according to the Dataverse dataset metadata.",
+        "upstream_level": "Not uniformly open: primekg integrates restricted and non-commercial upstream resources (including DrugBank, UMLS, Mayo Clinic, CTD, DisGeNET and SIDER leads).",
+        "old_record_claim": "The earlier report/sources.json claim 'CC-BY-NC-4.0 (report claim, unverified)' is not supported by the current Dataverse metadata; corrected in sources.json.",
+        "redistribution_cleared": false,
+        "conflict_resolution": "The dataset-level CC0 applies to the Dataverse record; it does not by itself establish that every bundled upstream component may be redistributed. No per-edge upstream license manifest is present in the 11-file listing or the downloaded README; the large data files were not downloaded in this audit.",
+        "summary_zh": "数据集级元数据为 CC0 1.0；但上游包含受限/非商业来源，且未找到逐边上游许可映射，不得据此把整图直接纳入公开构建。"
+      },
+      "counts": {
+        "dataverse_files": 11,
+        "upstream_components": 20,
+        "paper": {
+          "nodes": 129375,
+          "relationships": 4050249,
+          "node_types": 10,
+          "diseases": 17080,
+          "node_type_counts": {
+            "biological_process": 28642,
+            "protein": 27671,
+            "disease": 17080,
+            "phenotype": 15311,
+            "anatomy": 14035,
+            "molecular_function": 11169,
+            "drug": 7957,
+            "cellular_component": 4176,
+            "pathway": 2516,
+            "exposure": 818
+          },
+          "source": "Scientific Data 2023 paper / PMC9893183 (counts are literature-reported, not recomputed in this audit)."
+        },
+        "readme_claims": {
+          "diseases": 17080,
+          "relationships": 4050249,
+          "integrated_datasets": 20,
+          "source": "Dataverse README.txt (downloaded; SHA256 recorded)."
+        }
+      },
+      "files": [
+        {
+          "name": "disease_features.tab",
+          "dataverse_file_id": 6180618,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6180618",
+          "size_bytes": 113534270,
+          "md5": "8b38e95c5d31044deb207d6892130eb4",
+          "sha256": null,
+          "sha256_status": "not_computed_not_downloaded",
+          "downloaded_and_hashed": false,
+          "role": "disease features"
+        },
+        {
+          "name": "drug_features.tab",
+          "dataverse_file_id": 6180619,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6180619",
+          "size_bytes": 10030011,
+          "md5": "1eae9bb880675d4a26e9900c400dd4c8",
+          "sha256": null,
+          "sha256_status": "not_computed_not_downloaded",
+          "downloaded_and_hashed": false,
+          "role": "drug features"
+        },
+        {
+          "name": "edges.csv",
+          "dataverse_file_id": 6180616,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6180616",
+          "size_bytes": 386582390,
+          "md5": "5d4d211a22e88544b78fde2735e797bc",
+          "sha256": null,
+          "sha256_status": "not_computed_not_downloaded",
+          "downloaded_and_hashed": false,
+          "role": "relations in CSV form"
+        },
+        {
+          "name": "kg.csv",
+          "dataverse_file_id": 6180620,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6180620",
+          "size_bytes": 981751236,
+          "md5": "aac8191d4fbc5bf09cdf8c3c78b4e75f",
+          "sha256": null,
+          "sha256_status": "not_computed_not_downloaded",
+          "downloaded_and_hashed": false,
+          "role": "full PrimeKG knowledge graph"
+        },
+        {
+          "name": "kg_giant.csv",
+          "dataverse_file_id": 6180625,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6180625",
+          "size_bytes": 893328974,
+          "md5": "238077fcb9bcf7f56c81dd9de9f4cf66",
+          "sha256": null,
+          "sha256_status": "not_computed_not_downloaded",
+          "downloaded_and_hashed": false,
+          "role": "giant-component graph"
+        },
+        {
+          "name": "kg_grouped.csv",
+          "dataverse_file_id": 6180626,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6180626",
+          "size_bytes": 888336264,
+          "md5": "d5a62b57e742786b485302cf1f39450e",
+          "sha256": null,
+          "sha256_status": "not_computed_not_downloaded",
+          "downloaded_and_hashed": false,
+          "role": "grouped graph"
+        },
+        {
+          "name": "kg_grouped_diseases.tab",
+          "dataverse_file_id": 6180624,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6180624",
+          "size_bytes": 2915442,
+          "md5": "1638be1573eefa8820da19bf8ee4ba9f",
+          "sha256": null,
+          "sha256_status": "not_computed_not_downloaded",
+          "downloaded_and_hashed": false,
+          "role": "grouped diseases table"
+        },
+        {
+          "name": "kg_grouped_diseases_bert_map.tab",
+          "dataverse_file_id": 6180623,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6180623",
+          "size_bytes": 1402368,
+          "md5": "a766b7e890ebce73810aee72b49c1171",
+          "sha256": null,
+          "sha256_status": "not_computed_not_downloaded",
+          "downloaded_and_hashed": false,
+          "role": "BERT mapping table"
+        },
+        {
+          "name": "kg_raw.csv",
+          "dataverse_file_id": 6180622,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6180622",
+          "size_bytes": 893347412,
+          "md5": "59ad76adf3ba586c36b1c1e071effee1",
+          "sha256": null,
+          "sha256_status": "not_computed_not_downloaded",
+          "downloaded_and_hashed": false,
+          "role": "raw graph"
+        },
+        {
+          "name": "nodes.tab",
+          "dataverse_file_id": 6180617,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6180617",
+          "size_bytes": 8893757,
+          "md5": "7f9ab4109c54049e819ecd14e15a6038",
+          "sha256": null,
+          "sha256_status": "not_computed_not_downloaded",
+          "downloaded_and_hashed": false,
+          "role": "node table"
+        },
+        {
+          "name": "README.txt",
+          "dataverse_file_id": 6191270,
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6191270",
+          "size_bytes": 3137,
+          "md5": "608e37d4808bb97643186a1b6dc8f307",
+          "sha256": "974bf811451c89c5ed9f4343d0ed0f855391d29f1ffa1e238065f61d0f46b927",
+          "sha256_status": "computed_from_downloaded_file",
+          "downloaded_and_hashed": true,
+          "role": "README"
+        }
+      ],
+      "sha256_policy": "Dataverse metadata reports MD5 for each file. SHA256 is recorded only for files actually downloaded and hashed (README.txt here). null means not computed, not a failed match; M2-03 downloader must verify MD5 and compute SHA256 before import.",
+      "upstream_components": [
+        {
+          "name": "Bgee",
+          "role": "gene expression",
+          "license_status": "reported_open",
+          "license_summary": "CC0 (archived Bgee download page search result)",
+          "evidence_url": "https://bgee.org/",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "License lead not re-fetched from official page in this audit."
+        },
+        {
+          "name": "Comparative Toxicogenomics Database (CTD)",
+          "role": "chemical-gene-disease associations",
+          "license_status": "reported_restricted",
+          "license_summary": "Research and educational use only; commercial reproduction requires prior permission",
+          "evidence_url": "https://ctdbase.net/about/legal.jsp",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Direct fetch returned 302 without Location; full official terms not obtained."
+        },
+        {
+          "name": "DisGeNET",
+          "role": "gene-disease associations",
+          "license_status": "restricted_noncommercial",
+          "license_summary": "Free Academic plan covers curated subset and is non-commercial; full database requires Standard/Advanced plan; commercial use requires license",
+          "evidence_url": "https://disgenet.com/plans",
+          "evidence_basis": "official_page",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Official support page also states that Academic users cannot download the full database."
+        },
+        {
+          "name": "Disease Ontology",
+          "role": "disease vocabulary",
+          "license_status": "reported_open",
+          "license_summary": "CC0 (official Disease Ontology attribution page search result)",
+          "evidence_url": "https://disease-ontology.org/",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "License lead not re-fetched from official page in this audit."
+        },
+        {
+          "name": "DrugBank",
+          "role": "drug data",
+          "license_status": "restricted_noncommercial",
+          "license_summary": "Educational, scientific and non-commercial research only; no republication, redistribution or derivative database without permission",
+          "evidence_url": "https://trust.drugbank.com/drugbank-trust-center/terms-of-use",
+          "evidence_basis": "official_page",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Terms updated 2025-09-17; sections 1.3, 2.1 and 2.2 reviewed."
+        },
+        {
+          "name": "DrugCentral",
+          "role": "drug data",
+          "license_status": "reported_open_share_alike",
+          "license_summary": "CC BY-SA 4.0",
+          "evidence_url": "https://drugcentral.org/privacy",
+          "evidence_basis": "official_page",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Official privacy page links the CC BY-SA 4.0 legal code."
+        },
+        {
+          "name": "Entrez Gene",
+          "role": "gene data",
+          "license_status": "reported_open",
+          "license_summary": "NCBI public-domain / no restrictions lead; exceptions may apply",
+          "evidence_url": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Verify per-file policy before redistribution."
+        },
+        {
+          "name": "Gene Ontology (GO)",
+          "role": "gene function annotation",
+          "license_status": "reported_open",
+          "license_summary": "CC BY 4.0",
+          "evidence_url": "https://geneontology.org/docs/go-citation-policy/",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Copyright page lead; not re-fetched."
+        },
+        {
+          "name": "Human Phenotype Ontology (HPO)",
+          "role": "phenotype vocabulary",
+          "license_status": "reported_conditional",
+          "license_summary": "Custom license requiring attribution/citation and versioning conditions (search result)",
+          "evidence_url": "https://hpo.jax.org/data/annotations",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Official citation page returned 404 during this audit; terms need re-verification."
+        },
+        {
+          "name": "Mayo Clinic",
+          "role": "disease information",
+          "license_status": "restricted",
+          "license_summary": "Website terms lead prohibit scraping/crawling/automated copying; site content use restricted",
+          "evidence_url": "https://www.mayoclinic.org/about-this-site/terms-conditions-use-policy",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Official terms page returned HTTP 403 during direct fetch; only search snippet available."
+        },
+        {
+          "name": "MONDO",
+          "role": "disease ontology",
+          "license_status": "reported_open",
+          "license_summary": "CC BY 4.0",
+          "evidence_url": "https://mondo.monarchinitiative.org/pages/download/",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "License lead not re-fetched from official page in this audit."
+        },
+        {
+          "name": "Orphanet",
+          "role": "rare disease data",
+          "license_status": "reported_open",
+          "license_summary": "Orphadata Science CC BY 4.0 (search snippet of official PDF)",
+          "evidence_url": "https://www.orphadata.com/",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Orphadata homepage fetched HTTP 200 but license page was not obtained."
+        },
+        {
+          "name": "Reactome",
+          "role": "pathway data",
+          "license_status": "reported_open",
+          "license_summary": "Current release notes: annotation files CC0; other documentation may use CC BY 4.0",
+          "evidence_url": "https://reactome.org/license",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "License changed over releases; version-to-license mapping must be checked before using a specific release."
+        },
+        {
+          "name": "SIDER",
+          "role": "drug side effects",
+          "license_status": "reported_noncommercial",
+          "license_summary": "CC BY-NC-SA 4.0 per a third-party ingest note for SIDER 4.1",
+          "evidence_url": null,
+          "evidence_basis": "web_search_snippet_secondary_note",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Official SIDER license page not obtained in this audit; treat as non-commercial/unclear."
+        },
+        {
+          "name": "Uberon",
+          "role": "anatomy ontology",
+          "license_status": "reported_open",
+          "license_summary": "CC BY 4.0",
+          "evidence_url": "https://obofoundry.org/ontology/uberon.html",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "License lead not re-fetched from official page in this audit."
+        },
+        {
+          "name": "UMLS",
+          "role": "terminologies and mappings",
+          "license_status": "restricted",
+          "license_summary": "UMLS Metathesaurus License Agreement prohibits distributing UMLS or its subsets except limited application-integration and other specified cases",
+          "evidence_url": "https://www.nlm.nih.gov/research/umls/knowledge_sources/metathesaurus/release/license_agreement.html",
+          "evidence_basis": "official_page",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Official license reviewed; some source vocabularies carry additional restrictions."
+        },
+        {
+          "name": "Menche et al. human PPI network",
+          "role": "protein interactions",
+          "license_status": "unknown",
+          "license_summary": "No license reviewed in this audit",
+          "evidence_url": "https://doi.org/10.1038/nm.3909",
+          "evidence_basis": "not_verified",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Need locate the exact archived interaction table and its terms before import."
+        },
+        {
+          "name": "BioGRID",
+          "role": "protein interactions",
+          "license_status": "reported_open",
+          "license_summary": "MIT license lead",
+          "evidence_url": "https://thebiogrid.org/",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "License lead from a secondary note; official terms not re-fetched."
+        },
+        {
+          "name": "STRING",
+          "role": "protein interactions",
+          "license_status": "reported_open",
+          "license_summary": "CC BY 4.0 (official access page search result)",
+          "evidence_url": "https://string-db.org/cgi/access",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Direct fetch followed a cross-origin redirect and was not obtained."
+        },
+        {
+          "name": "HuRI",
+          "role": "protein interactions",
+          "license_status": "reported_open",
+          "license_summary": "CC BY 4.0 per KG-registry summary",
+          "evidence_url": "http://www.interactome-atlas.org/",
+          "evidence_basis": "web_search_snippet",
+          "checked_at": "2026-12-21",
+          "redistribution_cleared": false,
+          "notes": "Official license page not re-fetched."
+        }
+      ],
+      "metadata_snapshot": {
+        "api_url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/IXA7BM",
+        "http_status": 200,
+        "cached_path": "data/raw/backbone/primekg/dataset-metadata.json",
+        "size_bytes": 12458,
+        "sha256": "65b781b5d7d6c18f9455e6d56129155cb54cbdebac3436a0d13dd3867f857f7b",
+        "md5": "153ae4dc9c2518ba703fd08f84ef942a",
+        "checked_at": "2026-12-21"
+      },
+      "readme_snapshot": {
+        "dataverse_file_id": 6191270,
+        "cached_path": "data/raw/backbone/primekg/README.txt",
+        "size_bytes": 3137,
+        "md5": "608e37d4808bb97643186a1b6dc8f307",
+        "sha256": "974bf811451c89c5ed9f4343d0ed0f855391d29f1ffa1e238065f61d0f46b927",
+        "checked_at": "2026-12-21"
+      },
+      "import_decision": {
+        "decision": "hold",
+        "can_enter_build": false,
+        "decided_at": "2026-12-21",
+        "reason_codes": [
+          "upstream_license_restrictions",
+          "no_per_edge_upstream_license_manifest",
+          "restricted_components_present"
+        ],
+        "blocking_components": [
+          "DrugBank",
+          "UMLS",
+          "Mayo Clinic",
+          "CTD",
+          "DisGeNET",
+          "SIDER"
+        ],
+        "summary_zh": "候选骨架，暂不进入构建。先取得可审计的逐上游/逐文件许可映射，或设计并记录仅使用许可已核验子集的合法方案，再完成上游权利清零；不得因为 CSV/图谱行没有显示来源就视为无许可限制。",
+        "required_before_import": [
+          "Verify actual upstream composition and obtain per-file or per-edge upstream license metadata for the release to be used.",
+          "Resolve or exclude every restricted upstream component (at least DrugBank, UMLS, Mayo Clinic, CTD, DisGeNET and SIDER leads must be checked).",
+          "Record a release-specific license manifest and a hold/clear decision with evidence URLs and dates.",
+          "Re-run this audit before changing datasets.json status to license_verified or importing any edge."
+        ]
+      },
+      "notes": "PrimeKG remains candidate; no PrimeKG nodes/edges are in data/kg or published facts. Counts are literature/README claims and have not been recomputed from large files."
+    },
+    {
+      "id": "ds.nlm.umls",
+      "title": "UMLS Metathesaurus",
+      "category": "terminology_alignment_candidate",
+      "status": "candidate",
+      "used_in": [],
+      "access": "registration_required",
+      "url": "https://www.nlm.nih.gov/research/umls/index.html",
+      "license": "UMLS Metathesaurus License Agreement",
+      "license_evidence": [
+        {
+          "url": "https://www.nlm.nih.gov/research/umls/knowledge_sources/metathesaurus/release/license_agreement.html",
+          "http_status": 200,
+          "checked_at": "2026-12-21",
+          "basis": "official_page",
+          "summary": "The agreement restricts distribution of UMLS and its subsets, apart from limited application-integration and other specified cases; some source vocabularies add restrictions."
+        }
+      ],
+      "import_decision": {
+        "decision": "local_alignment_only",
+        "can_enter_build": false,
+        "reason_codes": [
+          "license_prohibits_redistribution_of_subsets"
+        ],
+        "summary_zh": "仅可作为本地概念对齐/术语规范化候选，不进入公开仓库或发布图；先取得适用许可和法务结论。"
+      },
+      "notes": "No UMLS content is included in this repository. Not in sources.json as a verified source; mentioned as a candidate in PLAN."
+    },
+    {
+      "id": "ds.cmekg",
+      "title": "CMeKG",
+      "category": "chinese_clinical_kg_candidate",
+      "status": "candidate",
+      "used_in": [],
+      "access": "unknown",
+      "url": null,
+      "license": null,
+      "verification": {
+        "checked_at": "2026-12-20",
+        "outcome": "fetch_failed",
+        "http_status": null,
+        "notes": "Official site/GitHub raw file fetches failed in the prior research pass; license, current version and record counts are unverified. Report numbers are not admitted as evidence."
+      },
+      "import_decision": {
+        "decision": "hold",
+        "can_enter_build": false,
+        "reason_codes": [
+          "license_unknown",
+          "version_unknown",
+          "source_unreachable"
+        ]
+      }
+    },
+    {
+      "id": "ds.github.ddxplus",
+      "title": "DDXPlus",
+      "category": "evaluation_candidate",
+      "status": "candidate",
+      "used_in": [],
+      "access": "unknown",
+      "url": "https://github.com/mila-iqia/ddxplus",
+      "license": null,
+      "verification": {
+        "checked_at": "2026-12-21",
+        "prior_checked_at": "2026-10-29",
+        "outcome": "timeout_on_direct_fetch",
+        "http_status": null,
+        "notes": "Prior GitHub API record exists in sources.json; direct fetch timed out 2026-12-21. License/version not re-verified; evaluation-only candidate."
+      },
+      "import_decision": {
+        "decision": "hold",
+        "can_enter_build": false,
+        "reason_codes": [
+          "license_unverified",
+          "evaluation_only"
+        ]
+      }
+    },
+    {
+      "id": "ds.github.triageagent",
+      "title": "TriageAgent",
+      "category": "evaluation_candidate",
+      "status": "candidate",
+      "used_in": [],
+      "access": "unknown",
+      "url": "https://github.com/Lucanyc/TriageAgent",
+      "license": null,
+      "verification": {
+        "checked_at": "2026-12-21",
+        "prior_checked_at": "2026-10-29",
+        "outcome": "timeout_on_direct_fetch",
+        "http_status": null,
+        "notes": "Prior GitHub API record exists in sources.json; direct fetch timed out 2026-12-21. License/version not re-verified; evaluation-only candidate."
+      },
+      "import_decision": {
+        "decision": "hold",
+        "can_enter_build": false,
+        "reason_codes": [
+          "license_unverified",
+          "evaluation_only"
+        ]
+      }
+    }
+  ]
+}

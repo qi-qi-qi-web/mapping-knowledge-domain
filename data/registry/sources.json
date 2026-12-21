@@ -130,7 +130,7 @@
         "PhysioNet"
       ],
       "publisher": "PhysioNet",
-      "year": null,
+      "year": 2022,
       "language": "en",
       "url": "https://physionet.org/content/mimic-iv-ed/2.2/",
       "doi": null,
@@ -231,8 +231,8 @@
       "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/IXA7BM",
       "doi": "10.7910/DVN/IXA7BM",
       "access": "open",
-      "license": "CC-BY-NC-4.0 (report claim, unverified)",
-      "redistribution": "unknown",
+      "license": "CC0 1.0 (Dataverse dataset metadata; upstream restrictions unresolved)",
+      "redistribution": "not_cleared (restricted upstream components present)",
       "status": "candidate",
       "used_in": [],
       "topics": [
@@ -240,14 +240,14 @@
         "disease_gene_drug"
       ],
       "verification": {
-        "checked_at": "2026-10-29",
-        "method": "not_checked",
-        "http_status": null,
-        "content_type": null,
-        "content_length": null,
-        "notes": "仅登记报告中的 DOI；未完成数据版本/许可证核验，M0 不使用。"
+        "checked_at": "2026-12-21",
+        "method": "dataverse_api+official_terms",
+        "http_status": 200,
+        "content_type": "application/json",
+        "content_length": 12458,
+        "notes": "Dataverse latestVersion 2 (minor 1) license CC0 1.0；11 个文件；上游 DrugBank/UMLS/Mayo Clinic/CTD/DisGeNET/SIDER 等限制未解决。M2-01 结论：import decision hold，详见 data/registry/datasets.json。"
       },
-      "notes": "M2 疾病-药物-表型主干候选；不得在未核验前引用其统计数字。"
+      "notes": "M2 骨架候选；数据集级 CC0 不等于上游可再分发，当前不进入构建；论文/README 统计数字仅为文献报告，未由大文件复算。"
     },
     {
       "id": "src.who.icd10.2019",

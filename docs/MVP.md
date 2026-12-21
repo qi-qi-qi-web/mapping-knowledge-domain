@@ -120,7 +120,7 @@ python scripts/m1_05_evaluate.py --a evaluation/m1-05/review_a.csv --b evaluatio
 ## 6. 质量门
 
 - `python -m edkg validate --strict`：0 错误 0 警告；
-- `python -m unittest discover -s tests -v`：61 项通过；
+- `python -m unittest discover -s tests -v`：68 项通过；
 - `python scripts/audit_quotes.py --cafile data/raw/cacert.pem`：事实 177/177 + ICD-10 9/9 引文命中（2026-12-16；临时公共 CA bundle，不提交）；
 - `python scripts/verify_sources.py`：7/7 开放来源 HTTP 200；
 - `python scripts/verify_neo4j_queries.py`：10 个 Cypher 用例与 JSONL 参考结果一致（离线，未执行 Neo4j）；

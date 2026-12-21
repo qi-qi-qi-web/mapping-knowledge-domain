@@ -2,7 +2,7 @@
 
 > 本文件是后续任何人类贡献者、编码智能体或抽取智能体在本仓库工作时的**强制行为准则**。
 > 它优先于临时偏好；与 `README.md`、`docs/PLAN.md` 冲突时，以本文件的数据真实性与安全条款为准。
-> 当前版本：v0.2（M1 可审计种子完成；规模化路线见 PLAN v0.3，2026-12-20）。
+> 当前版本：v0.2.1（M1 可审计种子完成；M2-01 数据集许可审计完成，2026-12-21；规模化路线见 PLAN v0.3.1）。
 
 ---
 
@@ -14,8 +14,9 @@
 2. `docs/PLAN.md`（总体方案与路线图）；
 3. `docs/SCHEMA.md`（实体、关系、provenance）；
 4. `data/registry/sources.json`（哪些来源可用）；
-5. `TODO.md`（当前优先级）；
-6. `DEVLOG.md`（最近发生了什么）。
+5. `data/registry/datasets.json`（大规模数据集的许可、版本、校验和与导入决策）；
+6. `TODO.md`（当前优先级）；
+7. `DEVLOG.md`（最近发生了什么）。
 
 不要凭记忆或聊天记录直接改数据；以仓库文件为准。
 
@@ -295,6 +296,7 @@
 - **MIMIC 等受限数据**：只在取得 DUA/CITI 后用于评测；不得进入公开图谱或测试夹具。
 - **版权**：中文指南/共识只存短引文与定位；不提交全文/PDF；`NOTICE.md` 声明第三方权利。
 - **许可**：代码 MIT；原创文档/数据 CC BY-NC 4.0；第三方内容以来源条款为准。
+- **数据集许可**：`data/registry/datasets.json` 的 `candidate`/hold 数据集不得进入构建；数据集级元数据许可（如 PrimeKG 的 CC0）不能自动清除上游来源限制；在未完成逐文件/逐边上游审计前，不得把“数据集 CC0”写成“整图可自由再分发”。MD5/SHA256 只记录实际观察值，`null` 表示未计算。
 - **临床安全**：所有输出附免责声明；红旗/急危情况优先升级；不得延迟就医建议。
 
 ---
@@ -313,12 +315,13 @@
 
 ---
 
-## 11. 当前状态与下一步（M1 完成；M2 待启动，2026-12-20）
+## 11. 当前状态与下一步（M1 完成；M2-01 完成；M2-02 待启动，2026-12-21）
 
-- 已完成：Schema v0.2、11 个来源登记（7 verified / 1 access_controlled / 3 candidate）、4 个主诉图谱 135 实体 / 177 事实、中国四级 + ESI v4 两套分诊量表、WHO ICD-10 9 条逐病种映射（8 个编码，ACS 无单一码）、校验器、scale-aware 查询 CLI、61 项测试、CI。
+- 已完成：Schema v0.2、11 个来源登记（7 verified / 1 access_controlled / 3 candidate）、4 个主诉图谱 135 实体 / 177 事实、中国四级 + ESI v4 两套分诊量表、WHO ICD-10 9 条逐病种映射（8 个编码，ACS 无单一码）、校验器、scale-aware 查询 CLI、68 项测试、CI。
 - M1 增量：ESI v4 五级、12 个 `TriageCriterion`（含 4 个年龄分层危险区阈值）、资源需求规则、危险区上调规则；WHO ICD-10 编码映射（`data/registry/icd10.json`，查询 JSON/文本展示）；M1-03 新增呼吸困难、腹痛、发热 3 个主诉（9 个 Condition、59 条事实，来源为 3 份 MSD 手册页面）；M1-04 新增 Neo4j CSV/Cypher 导出、10 个只读查询用例与离线一致性校验；M1-05 新增分层抽样、评审校验、指标/gate 与 round 3 内部评审。
 - 全部事实 `ai-draft`，引用 6 份事实来源（2 份中文共识 + AHRQ ESI v4 + 3 份 MSD）；WHO ICD-10 仅用于编码映射；**未做临床审核/临床编码员审核**。
 - M1-04 的 135 节点/177 关系（M1-05 修正后）与 10 个查询用例已通过静态检查和 JSONL 参考结果比对；**本机无 Neo4j，未在真实实例执行导入**，不得表述为“Neo4j 运行验证通过”。
 - M1-05 round 1/2 gate 未通过并归档为历史；两轮反馈后删除 15 条低支持事实、去除无引文编辑性限定、扩写关键引文，10 条 `HAS_RISK_FACTOR` 改 `inferred`，事实数 192→188→177，当前 167 explicit + 10 inferred。round 3 按用户指定的智能体团队模式由两名独立智能体评审者完成：A 18/2/0（strict 90%、lenient 95%）、B 19/1/0（95%、97.5%）、κ 0.6429、unanimous correct 18/20，gate 通过；报告见 `evaluation/m1-05/README.md`。**这是内部 AI 质量评审，不是人类盲评或临床验证；M1-05 内部验收可标完成，全部事实仍 `ai-draft`。**
 - 未做：ICD-11/批量编码、真实 Neo4j 实例导入/性能验证、LLM 抽取、MIMIC/DDXPlus 评测、临床专家审核、独立人类盲评、病种级专科会诊。
-- 下一步见 `TODO.md` 的 M2-01/M2-02：先做数据集许可/版本审计与 Schema v0.3（证据分层），再谈骨架导入；规模化路线见 `docs/PLAN.md` v0.3，任何扩展先补来源核验与引文。
+- M2-01：`data/registry/datasets.json` v0.1.0 登记 5 个候选；PrimeKG 已核实 Dataverse 版本 2（minor 1）、11 个文件、20 个上游数据集、数据集级 CC0 1.0；但因 DrugBank/UMLS/Mayo Clinic/CTD/DisGeNET/SIDER 等上游限制未清、逐边上游许可映射缺失，**import decision 为 hold，不进入构建**；README/metadata 之外的 SHA256 未下载，不伪造。
+- 下一步见 `TODO.md` 的 M2-02：先完成 Schema v0.3（证据分层）；M2-03 骨架导入在许可 hold 解除前不得开始；规模化路线见 `docs/PLAN.md` v0.3.1 与 §5.5，任何扩展先补来源核验与引文。
